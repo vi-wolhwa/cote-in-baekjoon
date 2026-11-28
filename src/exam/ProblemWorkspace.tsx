@@ -275,6 +275,7 @@ export function ProblemWorkspace(props: Props) {
           size={split.horizontal}
           minFirstPx={PROBLEM_MIN_PX}
           minPx={EDITOR_MIN_PX}
+          snapPct={store.RECOMMENDED_PROBLEM_PCT}
           onResize={(h) => setSplit((s) => ({ ...s, horizontal: h }))}
           onResizeEnd={props.onSplitEnd}
           first={

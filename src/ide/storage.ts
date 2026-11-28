@@ -18,7 +18,13 @@ export interface SplitSizes {
   vertical: number;
 }
 
-export const DEFAULT_SPLIT: SplitSizes = { horizontal: 40, vertical: 60 };
+/**
+ * 권장 너비 of the problem pane, in percent of the main area, on every screen size (product
+ * owner 2026-11-29, #238). It is also the default until the user drags the split.
+ */
+export const RECOMMENDED_PROBLEM_PCT = 35;
+
+export const DEFAULT_SPLIT: SplitSizes = { horizontal: RECOMMENDED_PROBLEM_PCT, vertical: 60 };
 
 /**
  * `group` is LanguageInfo.codeGroup (JavaScript keeps its M1 key `code:{id}:javascript`).
