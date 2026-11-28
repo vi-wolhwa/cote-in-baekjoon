@@ -77,6 +77,16 @@ export function ProblemPane({
           <Html html={sections.hint} />
         </Fold>
       )}
+      {problem.tags && problem.tags.length > 0 && (
+        // Only a logged-in user's page has them; closed like the hint (#240).
+        <Fold key={`tags-${problem.id}`} title="알고리즘 분류">
+          <ul class="problem-tags">
+            {problem.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+        </Fold>
+      )}
     </div>
   );
 }

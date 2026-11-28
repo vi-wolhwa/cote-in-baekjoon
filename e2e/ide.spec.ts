@@ -142,7 +142,10 @@ test('opens the IDE overlay from a Baekjoon problem page', async ({ context, pag
   await expect(page.locator('#cib-ide-overlay')).toHaveCount(0);
 });
 
-test('the hint starts closed and opens from its title', async ({ context, page }) => {
+test('the hint and 알고리즘 분류 start closed and open from their titles', async ({
+  context,
+  page,
+}) => {
   const html = readFileSync('tests/fixtures/problem-sample.html', 'utf8');
   await context.route('https://acmicpc.net/**', (route) =>
     route.request().url() === 'https://acmicpc.net/problem/1000'
@@ -161,6 +164,18 @@ test('the hint starts closed and opens from its title', async ({ context, page }
   await expect(body).toBeVisible();
   await hint.press('Enter');
   await expect(body).toBeHidden();
+
+  // 알고리즘 분류 sits under the hint, closed the same way (#240).
+  const tags = ide.getByRole('button', { name: /^알고리즘 분류/ });
+  const list = ide.locator('.problem-tags li');
+  await expect(tags).toHaveAttribute('aria-expanded', 'false');
+  await expect(list.first()).toBeHidden();
+  const folds = await ide
+    .locator('.fold-toggle')
+    .evaluateAll((els) => els.map((e) => e.textContent?.replace(/[▸▾]|눌러서 보기/g, '')));
+  expect(folds).toEqual(['힌트', '알고리즘 분류']);
+  await tags.click();
+  await expect(list).toHaveText(['수학', '구현']);
 });
 
 test('switches languages with their own file name, starter and saved code', async ({

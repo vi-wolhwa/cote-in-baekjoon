@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parseProblem, parseProblemId, parseTimeLimitMs } from '@/boj/problem';
+import { parseProblem, parseProblemId, parseTags, parseTimeLimitMs } from '@/boj/problem';
 import { outputsMatch } from '@/runner/compare';
 
 const html = readFileSync('tests/fixtures/problem-sample.html', 'utf8');
@@ -30,6 +30,30 @@ describe('parseProblem', () => {
     const p = parseProblem(load(), 'https://www.acmicpc.net/problem/1000');
     expect(p?.sections.description).toContain('src="https://acmicpc.net/upload/images/sample.png"');
     expect(p?.sections.hint).toContain('href="https://acmicpc.net/board/list"');
+  });
+
+  it('reads 알고리즘 분류 once each, without the menu link to all tags', () => {
+    expect(parseProblem(load(), 'https://acmicpc.net/problem/1000')?.tags).toEqual([
+      '수학',
+      '구현',
+    ]);
+  });
+
+  it('gives no 알고리즘 분류 to a logged-out page', () => {
+    const doc = load();
+    const bar = doc.querySelector('.loginbar');
+    if (!bar) throw new Error('no login bar');
+    bar.innerHTML = '<li><a href="/login?next=%2Fproblem%2F1000">로그인</a></li>';
+    expect(parseTags(doc)).toEqual([]);
+  });
+
+  it('ignores tag-like links inside the statement', () => {
+    const doc = new DOMParser().parseFromString(
+      '<div class="problem-text"><a href="/problem/tag/1">가짜</a><a href="/login">x</a></div>' +
+        '<a href="/problem/tag/2">그래프 이론</a>',
+      'text/html',
+    );
+    expect(parseTags(doc)).toEqual(['그래프 이론']);
   });
 
   it('drops empty optional sections', () => {

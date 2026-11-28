@@ -28,7 +28,15 @@ export interface Problem {
   samples: Sample[];
   /** Problem type labels such as "spj", "interactive", "func", "subtask". */
   labels: string[];
+  /**
+   * 알고리즘 분류 names. Only a logged-in user's page has them (#240); older cached problems
+   * have no field.
+   */
+  tags?: string[];
 }
+
+export const MAX_TAGS = 30;
+export const MAX_TAG_LENGTH = 50;
 
 const BOJ_ORIGIN = 'https://acmicpc.net';
 
@@ -82,7 +90,24 @@ export function parseProblem(doc: Document, url: string): Problem | undefined {
     },
     samples,
     labels: [...new Set(labels)],
+    tags: parseTags(doc),
   };
+}
+
+/**
+ * 알고리즘 분류: the page's `/problem/tag/{id}` links. Shown only to a logged-in user (product
+ * owner 2026-11-29, #240), so a page with a login link gives none. The menu's
+ * `/problem/tags` (all tags) is not one of them.
+ */
+export function parseTags(doc: Document): string[] {
+  const outside = (a: Element) => !a.closest('.problem-text');
+  const loggedOut = [...doc.querySelectorAll('a[href^="/login"]')].some(outside);
+  if (loggedOut) return [];
+  const names = [...doc.querySelectorAll('a[href*="/problem/tag/"]')]
+    .filter((a) => outside(a) && /\/problem\/tag\/[^/?#]+\/?$/.test(a.getAttribute('href') ?? ''))
+    .map((a) => (a.textContent ?? '').replace(/\s+/g, ' ').trim())
+    .filter((name) => name.length > 0 && name.length <= MAX_TAG_LENGTH);
+  return [...new Set(names)].slice(0, MAX_TAGS);
 }
 
 /** Returns the section's inner HTML with relative URLs made absolute. */

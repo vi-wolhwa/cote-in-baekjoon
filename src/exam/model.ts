@@ -8,7 +8,7 @@
  * Stored values are untrusted (older versions, hand edits): everything read back is
  * checked with parseDraft() / isExam().
  */
-import type { Problem } from '@/boj/problem';
+import { MAX_TAGS, MAX_TAG_LENGTH, type Problem } from '@/boj/problem';
 import { isLanguageId, type LanguageId } from '@/shared/languages';
 import { isJudgeResult, type JudgeResult } from '@/shared/submission';
 import { isHandle } from '@/shared/handle';
@@ -370,6 +370,10 @@ function isText(v: unknown, max: number): v is string {
   return typeof v === 'string' && v.length <= max;
 }
 
+function isTagList(v: unknown): boolean {
+  return Array.isArray(v) && v.length <= MAX_TAGS && v.every((t) => isText(t, MAX_TAG_LENGTH));
+}
+
 /** A cached statement: the shape parseProblem() returns, with size limits. */
 export function isProblemBody(v: unknown, id: number): v is Problem {
   if (!isRecord(v) || v.id !== id || !isText(v.title, 200)) return false;
@@ -390,7 +394,8 @@ export function isProblemBody(v: unknown, id: number): v is Problem {
     ) &&
     Array.isArray(v.labels) &&
     v.labels.length <= 20 &&
-    v.labels.every((l) => isText(l, 40))
+    v.labels.every((l) => isText(l, 40)) &&
+    (v.tags === undefined || isTagList(v.tags))
   );
 }
 
