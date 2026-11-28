@@ -72,6 +72,12 @@ test('submits in a background tab with a spinner, 직접 확인 and the result',
   await expect(judging.locator('.spinner')).toBeVisible();
   await closed;
   await expect(ide.getByTestId('judge')).toContainText('맞았습니다!! (44ms, 8.8MB)');
+  // 맞았습니다: the left pane moves from 문제 설명 to 제출 기록 (#241).
+  await expect(ide.getByRole('tab', { name: '제출 기록' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(ide.getByRole('tab', { name: '내 제출' })).toHaveAttribute('aria-selected', 'true');
   // After judging, a link to Baekjoon's status page lets the user check it there.
   const link = ide.getByTestId('status-link');
   await expect(link).toHaveText('채점 현황 보기 ↗');

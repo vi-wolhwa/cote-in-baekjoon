@@ -55,6 +55,8 @@ export function useSubmit(
   const [error, setError] = useState<string>();
   const [judge, setJudge] = useState<JudgeResult>();
   const [tab, setTab] = useState<SubmitTab>();
+  /** A submission was started from this IDE (not only seen in storage when it opened). */
+  const [startedHere, setStartedHere] = useState(false);
 
   useEffect(() => {
     if (!problemId) return;
@@ -78,6 +80,7 @@ export function useSubmit(
     setWarnings(findBlockedPatterns(source.code));
     setError(undefined);
     setSince(Date.now());
+    setStartedHere(true);
     setOpening(true);
     const res = await requestSubmit({ problemId, language, ...source, autoSubmit: true });
     setOpening(false);
@@ -98,11 +101,22 @@ export function useSubmit(
   };
   return {
     info,
+    acceptedKey: acceptedKey(view, startedHere),
     start,
     focus: () => focusSubmitTab(problemId),
     recheck: () =>
       since !== undefined ? requestRecheck(problemId, since) : Promise.resolve(false),
   };
+}
+
+/**
+ * A key for the accepted result of a submission started in this IDE, else undefined. It
+ * changes once per accepted submission, so the left pane switches to 제출 기록 once (#241); a
+ * result already stored when the IDE opened does not count.
+ */
+export function acceptedKey(view: SubmitView, startedHere: boolean): number | undefined {
+  if (!startedHere || view.kind !== 'done' || view.judge.resultCode !== 'ac') return undefined;
+  return view.judge.solutionId ?? view.judge.updatedAt;
 }
 
 /** A small spinning ring next to "제출 중" / "채점 중". */

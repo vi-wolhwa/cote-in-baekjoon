@@ -341,6 +341,7 @@ function Workspace({ problem, embedded }: { problem: Problem; embedded: boolean 
                   theme={theme}
                   language={language}
                   onLoad={history.load}
+                  acceptedKey={submit.acceptedKey}
                 />
               }
               second={
