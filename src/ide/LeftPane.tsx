@@ -2,7 +2,7 @@
  * Left pane of the practice IDE: '문제 설명' and '제출 기록' tabs (ide-spec §7, §7.3). The
  * statement stays mounted while the history shows, so its translation and math survive.
  */
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { Problem } from '@/boj/problem';
 import type { LanguageId } from '@/shared/languages';
 import type { Theme } from '@/shared/theme';
@@ -21,10 +21,16 @@ export function LeftPane(props: {
   /** The editor's language, for the history's '현재 언어' filter. */
   language: LanguageId;
   onLoad: (code: LoadableCode) => void;
+  /** Changes when a submission made here is accepted (submit.tsx acceptedKey). */
+  acceptedKey?: number | undefined;
 }) {
   const [tab, setTab] = useState<Tab>('problem');
   // The demo problem (id 0) has nothing to submit, so no history either.
   const history = props.problem.id > 0;
+  // 맞았습니다: show it in 제출 기록 (내 제출 opens first) (product owner 2026-11-29, #241).
+  useEffect(() => {
+    if (props.acceptedKey !== undefined && history) setTab('history');
+  }, [props.acceptedKey, history]);
   return (
     <div class="left-pane">
       <div class="output-tabs left-tabs" role="tablist" aria-label="문제 영역">
