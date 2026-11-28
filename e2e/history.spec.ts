@@ -265,7 +265,7 @@ test('says why 내 제출 is empty when the Baekjoon id is unknown', async ({ pa
   expect(read).toEqual(['/problem/status/1000']);
 });
 
-test('the split snaps to the width where every column fits', async ({ page, context }) => {
+test('the split snaps to 35% and every column fits from 581px', async ({ page, context }) => {
   await serveProblem(context);
   const ide = await openIde(page);
   answerTabs(context, [MINE, `${MINE}&top=6990`, `${BOJ}/problem/status/1000`]);
@@ -279,17 +279,35 @@ test('the split snaps to the width where every column fits', async ({ page, cont
   const split = await ide.locator('.workspace > .split').boundingBox();
   const gutter = await ide.locator('.split-gutter-horizontal').first().boundingBox();
   if (!split || !gutter) throw new Error('no split');
-  await page.mouse.move(gutter.x + gutter.width / 2, gutter.y + gutter.height / 2);
+  const firstPane = ide.locator('.workspace > .split > .split-pane').first();
+  // The default is the recommended width.
+  const recommended = Math.round(split.width * 0.35);
+  expect(Math.abs(((await firstPane.boundingBox())?.width ?? 0) - recommended)).toBeLessThanOrEqual(
+    1,
+  );
+
+  const y = gutter.y + gutter.height / 2;
+  await page.mouse.move(gutter.x + gutter.width / 2, y);
   await page.mouse.down();
+  await page.mouse.move(split.x + 700, y, { steps: 5 });
+  await expect(ide.locator('.split-snap-label')).toHaveCount(0);
   // 8px past the recommended width: close enough to snap.
-  await page.mouse.move(split.x + 581 + 8, gutter.y + gutter.height / 2, { steps: 5 });
+  await page.mouse.move(split.x + recommended + 8, y, { steps: 5 });
   await expect(ide.locator('.split-snap-label')).toHaveText('권장 너비');
   await page.mouse.up();
   await expect(ide.locator('.split-snap-label')).toHaveCount(0);
+  expect(Math.abs(((await firstPane.boundingBox())?.width ?? 0) - recommended)).toBeLessThanOrEqual(
+    1,
+  );
 
-  const pane = await ide.locator('.workspace > .split > .split-pane').first().boundingBox();
-  expect(Math.round(pane?.width ?? 0)).toBe(581);
-  // Every column shows, and the spacer is down to nothing.
+  // Every column shows from 581px, and the spacer is down to nothing.
+  const at = await ide.locator('.split-gutter-horizontal').first().boundingBox();
+  if (!at) throw new Error('no gutter');
+  await page.mouse.move(at.x + at.width / 2, y);
+  await page.mouse.down();
+  await page.mouse.move(split.x + 581, y, { steps: 5 });
+  await page.mouse.up();
+  expect(Math.round((await firstPane.boundingBox())?.width ?? 0)).toBe(581);
   const table = ide.getByTestId('accepted-status');
   await expect(table.locator('th.col-length')).toBeVisible();
   await expect(table.locator('th.col-rank')).toBeVisible();

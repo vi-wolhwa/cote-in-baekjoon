@@ -536,7 +536,7 @@ textarea {
   overflow-y: hidden;
 }
 
-/* A drag resting on the recommended size (SplitPane snapFirstPx): blue handle and a label. */
+/* A drag resting on the recommended size (SplitPane snapPct): blue handle and a label. */
 .split-gutter[data-snapped]::after {
   background: var(--blue);
 }

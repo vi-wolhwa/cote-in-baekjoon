@@ -18,8 +18,8 @@ interface Props {
   minPx?: number;
   /** Minimum size of the first pane in pixels, when it needs more than minPx. */
   minFirstPx?: number;
-  /** A size of the first pane, in pixels, that dragging snaps to and shows (권장 너비). */
-  snapFirstPx?: number;
+  /** A size of the first pane, in percent, that dragging snaps to and shows (권장 너비). */
+  snapPct?: number;
   first: ComponentChildren;
   second: ComponentChildren;
 }
@@ -32,7 +32,7 @@ export function SplitPane({
   onResizeEnd,
   minPx = 0,
   minFirstPx = minPx,
-  snapFirstPx,
+  snapPct,
   first,
   second,
 }: Props) {
@@ -41,11 +41,12 @@ export function SplitPane({
   /** The drag is resting on the snap size. */
   const [snapped, setSnapped] = useState(false);
 
-  /** `px` pulled to the snap size when it is near. */
-  const snap = (px: number): number => {
-    const near = snapFirstPx !== undefined && Math.abs(px - snapFirstPx) <= SNAP_RANGE_PX;
+  /** `px` pulled to the snap size when it is near, in a split of `total` pixels. */
+  const snap = (px: number, total: number): number => {
+    const at = snapPct === undefined ? undefined : (snapPct / 100) * total;
+    const near = at !== undefined && Math.abs(px - at) <= SNAP_RANGE_PX;
     setSnapped(near);
-    return near ? (snapFirstPx as number) : px;
+    return near ? (at as number) : px;
   };
 
   /** `pct` limited so both panes keep their minimum size in a split of `total` pixels. */
@@ -67,7 +68,7 @@ export function SplitPane({
     const start = horizontal ? rect.left : rect.top;
 
     const move = (e: PointerEvent) => {
-      const pos = snap((horizontal ? e.clientX : e.clientY) - start);
+      const pos = snap((horizontal ? e.clientX : e.clientY) - start, total);
       onResize(clamp((pos / total) * 100, total));
     };
     const up = () => {
@@ -90,8 +91,8 @@ export function SplitPane({
     const total = rect ? (horizontal ? rect.width : rect.height) : 0;
     let next = size + (event.key === inc ? step : -step);
     // A step over the snap size stops on it first.
-    if (snapFirstPx !== undefined && total > 0) {
-      const at = (snapFirstPx / total) * 100;
+    if (snapPct !== undefined) {
+      const at = snapPct;
       if ((size < at && next > at) || (size > at && next < at)) next = at;
     }
     onResize(clamp(next, total));
