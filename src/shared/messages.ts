@@ -71,7 +71,8 @@ export function isProblemMessage(v: unknown): v is ProblemMessage {
     Array.isArray(p.samples) &&
     p.samples.every(
       (s) => isObject(s) && typeof s.input === 'string' && typeof s.output === 'string',
-    )
+    ) &&
+    (p.tags === undefined || (Array.isArray(p.tags) && p.tags.every((t) => typeof t === 'string')))
   );
 }
 
