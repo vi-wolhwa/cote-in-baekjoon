@@ -406,6 +406,39 @@ textarea {
   font-size: 16px;
   color: var(--text-strong);
 }
+/* 힌트·알고리즘 분류: closed until the title is clicked (#239). */
+.problem-fold h4 {
+  margin: 0;
+}
+.fold-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fold-chevron {
+  width: 12px;
+  color: var(--icon);
+}
+.fold-note {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--icon);
+}
+.fold-toggle:hover .fold-note {
+  color: var(--text-strong);
+}
+.fold-body {
+  margin-top: 8px;
+}
 .problem-html p {
   margin: 0 0 12px;
 }

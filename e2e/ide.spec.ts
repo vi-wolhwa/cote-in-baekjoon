@@ -142,6 +142,27 @@ test('opens the IDE overlay from a Baekjoon problem page', async ({ context, pag
   await expect(page.locator('#cib-ide-overlay')).toHaveCount(0);
 });
 
+test('the hint starts closed and opens from its title', async ({ context, page }) => {
+  const html = readFileSync('tests/fixtures/problem-sample.html', 'utf8');
+  await context.route('https://acmicpc.net/**', (route) =>
+    route.request().url() === 'https://acmicpc.net/problem/1000'
+      ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: html })
+      : route.abort(),
+  );
+  await page.goto('https://acmicpc.net/problem/1000');
+  await page.getByRole('button', { name: '코딩테스트' }).click();
+  const ide = page.frameLocator('#cib-ide-overlay');
+  const hint = ide.getByRole('button', { name: /^힌트/ });
+  const body = ide.getByRole('link', { name: '게시판' });
+  await expect(hint).toHaveAttribute('aria-expanded', 'false');
+  await expect(body).toBeHidden();
+  await hint.click();
+  await expect(hint).toHaveAttribute('aria-expanded', 'true');
+  await expect(body).toBeVisible();
+  await hint.press('Enter');
+  await expect(body).toBeHidden();
+});
+
 test('switches languages with their own file name, starter and saved code', async ({
   page,
   extensionId,
