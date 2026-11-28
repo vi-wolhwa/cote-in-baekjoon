@@ -1,5 +1,6 @@
 import DOMPurify from 'dompurify';
-import { useEffect, useMemo, useRef } from 'preact/hooks';
+import type { ComponentChildren } from 'preact';
+import { useEffect, useId, useMemo, useRef, useState } from 'preact/hooks';
 import type { Problem, Sample } from '@/boj/problem';
 import { sampleRows, type CaseRow } from '@/solution/cases';
 import type { Format } from '@/solution/dsl';
@@ -70,7 +71,12 @@ export function ProblemPane({
       {sections.limit && <Section title="제한" html={sections.limit} />}
       {format && rows.length > 0 && <IoTable format={format} rows={rows} />}
       {problem.samples.map((s, i) => (io?.[i] ? null : <RawSample key={i} sample={s} n={i + 1} />))}
-      {sections.hint && <Section title="힌트" html={sections.hint} />}
+      {sections.hint && (
+        // Closed on every problem: a hint is opened on purpose (product owner 2026-11-29, #239).
+        <Fold key={problem.id} title="힌트">
+          <Html html={sections.hint} />
+        </Fold>
+      )}
     </div>
   );
 }
@@ -205,11 +211,46 @@ function IoTable({ format, rows }: { format: Format; rows: CaseRow[] }) {
 }
 
 function Section({ title, html }: { title: string; html: string }) {
-  const clean = useMemo(() => DOMPurify.sanitize(html), [html]);
   return (
     <section class="problem-section">
       <h4>{title}</h4>
-      <div class="problem-html" dangerouslySetInnerHTML={{ __html: clean }} />
+      <Html html={html} />
+    </section>
+  );
+}
+
+function Html({ html }: { html: string }) {
+  const clean = useMemo(() => DOMPurify.sanitize(html), [html]);
+  return <div class="problem-html" dangerouslySetInnerHTML={{ __html: clean }} />;
+}
+
+/**
+ * A section that starts closed and opens from its title (힌트, 알고리즘 분류). The body stays
+ * in the page while closed so formulas in it are typeset with the rest.
+ */
+export function Fold({ title, children }: { title: string; children: ComponentChildren }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <section class="problem-section problem-fold">
+      <h4>
+        <button
+          type="button"
+          class="fold-toggle"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen(!open)}
+        >
+          <span class="fold-chevron" aria-hidden="true">
+            {open ? '▾' : '▸'}
+          </span>
+          {title}
+          <span class="fold-note">{open ? '접기' : '눌러서 보기'}</span>
+        </button>
+      </h4>
+      <div id={id} class="fold-body" hidden={!open}>
+        {children}
+      </div>
     </section>
   );
 }
