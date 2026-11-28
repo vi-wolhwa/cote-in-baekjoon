@@ -54,7 +54,13 @@ PRD 8장 결정에 따라 풀이 화면을 기업 코딩테스트 풀이 화면(
 | 지역 변수·매개변수 | `#7AA6DA` |
 | property, attribute | `#99CC99` |
 | tag | `#D54E53` |
-| builtin, operator, type, meta | `#EAEAEA` |
+| type, class, namespace, 내장 객체(`Math`, `int`, `cin`, `std` 등) | `#70C0B1` |
+| 함수·메서드 호출, 내장 함수(`print`, `len`, `puts` 등) | `#7AA6DA` |
+| 전처리기·매크로(`#include`, `#define`) | `#C38FE5` (keyword와 같음) |
+| 내장 상수(`Infinity`, `NaN`, `undefined`, `nil`), 문자열 escape | `#A16A94` |
+| builtin, operator, meta | `#EAEAEA` |
+
+파서가 일반 변수와 구별하지 못하는 이름(내장 객체·상수·함수, 제출 전용 언어의 호출과 대문자로 시작하는 타입 이름)은 이름 목록과 규칙으로 따로 칠한다(ADR-0018). 함수 정의 이름은 호출 색보다 정의 색이 이긴다. 제출 기록의 코드 보기도 같은 색을 쓴다.
 
 **실행 결과**
 - 기본 글자 `#78909C`
@@ -331,7 +337,11 @@ M4 모의 시험(ADR-0005, #101)의 화면이다. 참고 화면을 직접 측정
 | comment | `#AA5500` **[미확인]** |
 | atom, bool | `#221199` **[미확인]** |
 | 변수, property, operator | `#000000` **[미확인]** |
-| type, class, 지역 변수 | `#0055AA` **[미확인]** |
+| 지역 변수 | `#0055AA` **[미확인]** |
+| type, class, namespace, 내장 객체 | `#008855` |
+| 함수·메서드 호출, 내장 함수 | `#3300AA` |
+| 전처리기·매크로 | `#9C27B0` (keyword와 같음) |
+| 내장 상수, 문자열 escape | `#221199` |
 
 **[미확인]** 토큰은 CodeMirror 기본 라이트 색을 쓴다.
 

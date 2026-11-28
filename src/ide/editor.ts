@@ -32,6 +32,7 @@ import { vim } from '@replit/codemirror-vim';
 import type { SyntaxId } from '@/shared/languages';
 import type { Theme } from '@/shared/theme';
 import { editorBase, editorTheme } from './editor-theme';
+import { semanticHighlight } from './semantic-highlight';
 import type { Keymap } from './storage';
 
 /** Sublime-style Tab: indent a selection, insert spaces otherwise. Shift-Tab outdents. */
@@ -60,14 +61,21 @@ const LEGACY: Partial<Record<SyntaxId, Parameters<typeof StreamLanguage.define>[
   ruby,
 };
 
-/** Syntax colours for `syntax` (also used by the read-only code view of 제출 기록). */
-export function languageExtension(syntax: SyntaxId): Extension {
+function parserExtension(syntax: SyntaxId): Extension {
   const legacy = LEGACY[syntax];
   if (legacy) return StreamLanguage.define(legacy);
   if (syntax === 'python') return python();
   if (syntax === 'c' || syntax === 'cpp') return cpp();
   if (syntax === 'java') return java();
   return javascript({ typescript: syntax === 'typescript' });
+}
+
+/**
+ * Syntax colours for `syntax`, with the semantic layer for built-in names (ADR-0018). Also
+ * used by the read-only code view of 제출 기록.
+ */
+export function languageExtension(syntax: SyntaxId): Extension {
+  return [parserExtension(syntax), semanticHighlight(syntax)];
 }
 
 export interface EditorHandle {

@@ -24,6 +24,57 @@ export const editorBase = EditorView.theme({
   '.cm-vim-panel': { fontFamily: MONO },
 });
 
+interface RoleColors {
+  type: string;
+  call: string;
+  preprocessor: string;
+  constant: string;
+}
+
+export const DARK_ROLES: RoleColors = {
+  type: '#70c0b1',
+  call: '#7aa6da',
+  preprocessor: '#c38fe5',
+  constant: '#a16a94',
+};
+export const LIGHT_ROLES: RoleColors = {
+  type: '#008855',
+  call: '#3300aa',
+  preprocessor: '#9c27b0',
+  constant: '#221199',
+};
+
+/**
+ * Types, calls, preprocessor lines and escapes (ADR-0018). A more specific rule, such as a
+ * function definition's name, still wins over the call colour.
+ */
+function roleRules(c: RoleColors) {
+  return [
+    {
+      tag: [
+        t.typeName,
+        t.standard(t.typeName),
+        t.className,
+        t.definition(t.className),
+        t.namespace,
+      ],
+      color: c.type,
+    },
+    { tag: [t.function(t.variableName), t.function(t.propertyName)], color: c.call },
+    { tag: [t.processingInstruction, t.special(t.name), t.macroName], color: c.preprocessor },
+    { tag: t.escape, color: c.constant },
+  ];
+}
+
+/** Colours of the semantic layer's marks (semantic-highlight.ts). */
+function roleMarks(c: RoleColors) {
+  return {
+    '.cm-sem-type': { color: c.type },
+    '.cm-sem-call': { color: c.call },
+    '.cm-sem-constant': { color: c.constant },
+  };
+}
+
 const darkTheme = EditorView.theme(
   {
     '&': { color: '#eaeaea', backgroundColor: 'transparent' },
@@ -40,11 +91,12 @@ const darkTheme = EditorView.theme(
       color: '#ffffff',
     },
     '.cm-panels': { backgroundColor: '#202b3d', color: '#eaeaea' },
+    ...roleMarks(DARK_ROLES),
   },
   { dark: true },
 );
 
-const darkHighlight = HighlightStyle.define([
+export const darkHighlight = HighlightStyle.define([
   { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword], color: '#c38fe5' },
   { tag: [t.string, t.special(t.string), t.regexp], color: '#e7c547' },
   { tag: [t.number, t.bool, t.null, t.atom], color: '#a16a94' },
@@ -54,7 +106,8 @@ const darkHighlight = HighlightStyle.define([
   { tag: [t.local(t.variableName), t.special(t.variableName)], color: '#7aa6da' },
   { tag: [t.propertyName, t.attributeName], color: '#99cc99' },
   { tag: t.tagName, color: '#d54e53' },
-  { tag: [t.operator, t.typeName, t.meta, t.standard(t.variableName)], color: '#eaeaea' },
+  { tag: [t.operator, t.meta, t.standard(t.variableName)], color: '#eaeaea' },
+  ...roleRules(DARK_ROLES),
 ]);
 
 const lightTheme = EditorView.theme(
@@ -73,12 +126,13 @@ const lightTheme = EditorView.theme(
       color: '#000000',
     },
     '.cm-panels': { backgroundColor: '#f7f7fb', color: '#263747' },
+    ...roleMarks(LIGHT_ROLES),
   },
   { dark: false },
 );
 
 /** Measured: keyword, function/definition name, string. The rest: CodeMirror's classic light colors. */
-const lightHighlight = HighlightStyle.define([
+export const lightHighlight = HighlightStyle.define([
   { tag: [t.keyword, t.controlKeyword, t.moduleKeyword, t.operatorKeyword], color: '#9c27b0' },
   { tag: [t.string, t.special(t.string), t.regexp], color: '#2a00ff' },
   { tag: t.number, color: '#116644' },
@@ -88,13 +142,11 @@ const lightHighlight = HighlightStyle.define([
     tag: [t.function(t.definition(t.variableName)), t.definition(t.variableName)],
     color: '#0000ff',
   },
-  {
-    tag: [t.local(t.variableName), t.special(t.variableName), t.typeName, t.className],
-    color: '#0055aa',
-  },
+  { tag: [t.local(t.variableName), t.special(t.variableName)], color: '#0055aa' },
   { tag: [t.propertyName, t.attributeName], color: '#000000' },
   { tag: t.tagName, color: '#117700' },
   { tag: [t.operator, t.meta, t.standard(t.variableName), t.variableName], color: '#000000' },
+  ...roleRules(LIGHT_ROLES),
 ]);
 
 export function editorTheme(theme: Theme): Extension {
