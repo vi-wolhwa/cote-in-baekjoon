@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.1.0](https://github.com/vi-wolhwa/cote-in-baekjoon/compare/v1.0.0...v1.1.0) (2026-11-29)
+
+
+### 기능
+
+* **editor:** 타입·함수 호출·내장 객체 하이라이팅 보강 ([#244](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/244)) ([a28c340](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/a28c34010c6d559223cb0cf4c218b682c4fdfcb0))
+* **store:** 웹스토어 워크플로에 자격 증명·게시 상태만 확인하는 status 모드 ([#232](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/232)) ([58d3d41](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/58d3d414ae39c825144b1d562fbb6fd0c9a51723))
+* **ui:** 왼쪽 패널 권장·기본 폭을 35%로 ([#242](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/242)) ([ebb14e8](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/ebb14e87efa2c842f9745131f26ff3fac9ea36bc))
+* **ui:** 정답이면 왼쪽 패널을 제출 기록으로 자동 전환 ([#246](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/246)) ([3f13e0f](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/3f13e0f4884d8ecb7e54f1f5cbfeed3e4cbbaaa3))
+* **ui:** 힌트 아래에 알고리즘 분류를 닫힌 채로 보여 주기 ([#245](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/245)) ([85a31d3](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/85a31d35a4a7e9e9a4c16346bf8736f1b4bb2589))
+* **ui:** 힌트를 닫힌 채로 보여 주고 열고 닫을 수 있게 ([#243](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/243)) ([f770caf](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/f770cafc7feb4a599d6eade084b1216800b80273))
+
+
+### 버그 수정
+
+* **store:** 스크린샷 스크립트의 타입 검사 오류 고치기 ([#229](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/229)) ([6c42d0e](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/6c42d0e44e35bf58d5af161b9bdf601497e9a1f9))
+* **submit:** 로그인하지 않은 채 제출하면 로그인하라고 알리기 ([#249](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/249)) ([de9b97e](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/de9b97e2d582abf3ed9eb44ea5fb270426acd465)), closes [#248](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/248)
+
 ## [1.0.0](https://github.com/vi-wolhwa/cote-in-baekjoon/compare/v0.24.0...v1.0.0) (2026-11-25)
 
 
