@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fakeBrowser } from 'wxt/testing/fake-browser';
+import { loginForSubmit } from '@/boj/sender';
 import { handleSubmitRequest, handleWatchQuery } from '@/boj/submission-service';
 import {
   giveUpRecheck,
@@ -9,6 +10,7 @@ import {
   noteJudgeReport,
 } from '@/boj/submit-tab-service';
 import {
+  describeNeedsUser,
   focusSubmitTab,
   isRecheckMessage,
   isSubmitProgressMessage,
@@ -99,6 +101,49 @@ describe('the submission tab', () => {
     const after = await record();
     expect(after?.state).toBe('judging');
     expect(after?.reason).toBeUndefined();
+  });
+
+  it('a logged-out submit tab on the login page asks for a login, then goes on (#248)', async () => {
+    await handleSubmitRequest(submitMessage, ideSender, NOW);
+    const login = {
+      type: 'cib:submit-progress',
+      problemId: 1000,
+      state: 'needs-user',
+      reason: 'login',
+    } as const;
+    const loginPage = pageSender(TAB, '/login?next=%2Fsubmit%2F1000');
+    // Only the login page of this problem's submit page, only to say it needs a login.
+    expect(
+      await handleSubmitProgress(login, pageSender(TAB, '/login?next=/submit/1001'), NOW + 500),
+    ).toEqual({ ok: false });
+    expect(await handleSubmitProgress(login, pageSender(TAB, '/login'), NOW + 500)).toEqual({
+      ok: false,
+    });
+    const sent = { type: 'cib:submit-progress', problemId: 1000, state: 'sent' } as const;
+    expect(await handleSubmitProgress(sent, loginPage, NOW + 500)).toEqual({ ok: false });
+    expect(
+      await handleSubmitProgress(login, pageSender(5, '/login?next=/submit/1000'), NOW),
+    ).toEqual({ ok: false });
+    expect(await record()).toMatchObject({ state: 'submitting' });
+
+    expect(await handleSubmitProgress(login, loginPage, NOW + 1000)).toEqual({ ok: true });
+    expect(await record()).toMatchObject({ state: 'needs-user', reason: 'login' });
+    expect(describeNeedsUser('login')).toContain('로그인');
+    // After the login Baekjoon returns to the submit page, which submits.
+    expect(await handleSubmitProgress(sent, pageSender(TAB, '/submit/1000'), NOW + 9000)).toEqual({
+      ok: true,
+    });
+    expect(await record()).toMatchObject({ state: 'sent', sent: true });
+  });
+
+  it('reads the submit page a login page returns to', () => {
+    expect(loginForSubmit('https://www.acmicpc.net/login?next=%2Fsubmit%2F1000')).toBe(1000);
+    expect(loginForSubmit('https://acmicpc.net/login?next=/submit/1000/')).toBe(1000);
+    expect(loginForSubmit('https://acmicpc.net/login?next=/source/123')).toBeUndefined();
+    expect(loginForSubmit('https://acmicpc.net/login?next=/submit/1000/55')).toBeUndefined();
+    expect(loginForSubmit('https://acmicpc.net/login')).toBeUndefined();
+    expect(loginForSubmit('https://evil.example/login?next=/submit/1000')).toBeUndefined();
+    expect(loginForSubmit('not a url')).toBeUndefined();
   });
 
   it('listens only to the submission tab, on the submit page of that problem', async () => {

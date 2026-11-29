@@ -21,7 +21,7 @@ import {
 } from '@/shared/submit-tab';
 import { watchKey } from '@/shared/submission';
 import type { JudgeStatus, Watch } from './status';
-import { bojPath, isExtensionPage } from './sender';
+import { bojPath, isExtensionPage, loginForSubmit } from './sender';
 
 type Sender = Browser.runtime.MessageSender;
 
@@ -98,7 +98,16 @@ export async function handleSubmitProgress(
   now = Date.now(),
 ): Promise<{ ok: boolean }> {
   const path = bojPath(sender);
-  if (path === undefined || !new RegExp(`^/submit/${message.problemId}/?$`).test(path)) {
+  // A logged-out submit tab lands on the login page (#248); it may only say that.
+  const login =
+    path === '/login' &&
+    message.state === 'needs-user' &&
+    message.reason === 'login' &&
+    loginForSubmit(sender.url ?? '') === message.problemId;
+  if (
+    path === undefined ||
+    (!login && !new RegExp(`^/submit/${message.problemId}/?$`).test(path))
+  ) {
     return { ok: false };
   }
   const tab = await read(message.problemId);

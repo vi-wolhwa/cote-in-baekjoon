@@ -32,7 +32,8 @@ const STATES: readonly SubmitTabState[] = [
 ];
 
 /** Why auto-submit handed over to the user. */
-export type NeedsUserReason = 'check' | 'firewall' | 'language' | 'fill' | 'button' | 'cancelled';
+export type NeedsUserReason =
+  'check' | 'firewall' | 'language' | 'fill' | 'button' | 'cancelled' | 'login';
 
 const REASONS: readonly NeedsUserReason[] = [
   'check',
@@ -41,6 +42,7 @@ const REASONS: readonly NeedsUserReason[] = [
   'fill',
   'button',
   'cancelled',
+  'login',
 ];
 
 export interface SubmitTab {
@@ -96,6 +98,8 @@ export function describeNeedsUser(reason: NeedsUserReason | undefined): string {
       return '고른 언어가 백준 언어 목록에 없어요. 언어를 추가하면 다시 제출합니다.';
     case 'cancelled':
       return '자동 제출이 취소됐어요. 직접 제출해 주세요.';
+    case 'login':
+      return '백준에 로그인되어 있지 않아요. 직접 확인을 눌러 로그인하면 이어서 제출합니다.';
     default:
       return '자동으로 제출하지 못했어요. 직접 확인해서 제출해 주세요.';
   }

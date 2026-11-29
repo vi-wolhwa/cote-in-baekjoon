@@ -11,6 +11,22 @@ export function submitUrl(problemId: number): string {
   return `https://acmicpc.net/submit/${problemId}`;
 }
 
+/**
+ * The problem of the submit page a login page will return to (`/login?next=/submit/1000`):
+ * Baekjoon sends a logged-out submit tab there (#248). Undefined for any other page.
+ */
+export function loginForSubmit(href: string): number | undefined {
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return undefined;
+  }
+  if (!/^(?:www\.)?acmicpc\.net$/.test(url.hostname) || url.pathname !== '/login') return undefined;
+  const m = /^\/submit\/(\d{1,7})\/?$/.exec(url.searchParams.get('next') ?? '');
+  return m ? Number(m[1]) : undefined;
+}
+
 /** The Baekjoon path (`/submit/1000`, `/status`) a content script message came from. */
 export function bojPath(sender: Sender): string | undefined {
   if (sender.id !== browser.runtime.id || !sender.tab || !sender.url) return undefined;

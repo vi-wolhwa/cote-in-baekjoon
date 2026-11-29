@@ -178,3 +178,29 @@ test('a submission that needs the user says so, with 직접 확인 emphasized', 
   await button.click();
   await expect.poll(async () => (await submitTabInfo(ideFrame(page), 1000)).active).toBe(true);
 });
+
+test('a logged-out submission asks for a login, then submits after it (#248)', async ({
+  page,
+  context,
+}) => {
+  await serveBaekjoon(context);
+  // Baekjoon's login page: the routes added last are asked first.
+  await context.route(/^https:\/\/(www\.)?acmicpc\.net\/login/, (route) =>
+    route.fulfill({
+      contentType: 'text/html; charset=utf-8',
+      body: '<!doctype html><title>로그인</title><form action="/signin"></form>',
+    }),
+  );
+  const ide = await openIde(page);
+  await typeCode(page, ide, 'console.log(3);');
+  const tab = await submit(context, ide);
+  // Logged out, Baekjoon sends the submit tab to its login page.
+  await tab.goto('https://acmicpc.net/login?next=%2Fsubmit%2F1000');
+  const needs = ide.getByTestId('submit-needs-user');
+  await expect(needs).toContainText('로그인되어 있지 않아요');
+  await expect(needs.getByRole('button', { name: '직접 확인' })).toBeVisible();
+  // After the login it returns to the submit page, which submits the kept code.
+  await tab.goto('https://acmicpc.net/submit/1000');
+  await expect(needs).toHaveCount(0);
+  await expect(ide.getByTestId('submit-progress')).toBeVisible();
+});
