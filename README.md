@@ -12,9 +12,9 @@
 </p>
 
 <p>
-<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn"><img src="https://img.shields.io/chrome-web-store/v/haamkmjcfncehfmnabiahbdghcemfjmn?label=버전&color=263747&style=flat-square" alt="버전"></a>
-<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn"><img src="https://img.shields.io/chrome-web-store/users/haamkmjcfncehfmnabiahbdghcemfjmn?label=사용자&color=263747&style=flat-square" alt="사용자 수"></a>
-<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn/reviews"><img src="https://img.shields.io/chrome-web-store/rating/haamkmjcfncehfmnabiahbdghcemfjmn?label=평점&color=263747&style=flat-square" alt="평점"></a>
+<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn"><img src="https://img.shields.io/chrome-web-store/v/haamkmjcfncehfmnabiahbdghcemfjmn?label=%EB%B2%84%EC%A0%84&color=263747&style=flat-square" alt="버전"></a>
+<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn"><img src="https://img.shields.io/chrome-web-store/users/haamkmjcfncehfmnabiahbdghcemfjmn?label=%EC%82%AC%EC%9A%A9%EC%9E%90&color=263747&style=flat-square" alt="사용자 수"></a>
+<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn/reviews"><img src="https://img.shields.io/chrome-web-store/rating/haamkmjcfncehfmnabiahbdghcemfjmn?label=%ED%8F%89%EC%A0%90&color=263747&style=flat-square" alt="평점"></a>
 </p>
 
 <p>
