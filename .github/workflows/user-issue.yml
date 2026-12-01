@@ -1,5 +1,7 @@
-# Issues opened by someone other than the repository owner get `source:user` (#273), so the
-# product owner can tell users' suggestions and reports from issues made during development.
+# Issues opened by someone other than the repository owner (#273, #280):
+# - get `source:user`, so users' suggestions and reports stand apart from development issues;
+# - keep the users' title prefix, `[제안]` (a feature form) or `[신고]` (the other forms), even
+#   when the user removed or changed it. Development issues use other prefixes (CONTRIBUTING §6).
 # Decided by the author, not by the issue form: the owner may use the forms too.
 name: 사용자 이슈 라벨
 
@@ -15,9 +17,21 @@ jobs:
     if: github.event.issue.user.login != github.repository_owner && github.event.issue.user.type != 'Bot'
     runs-on: ubuntu-latest
     steps:
-      - name: source:user 라벨 달기
+      - name: source:user 라벨과 [제안]·[신고] 머리말
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           NUMBER: ${{ github.event.issue.number }}
-        run: gh issue edit "$NUMBER" --repo "$REPO" --add-label "source:user"
+          # Untrusted text: only ever used through the environment, never in the script.
+          TITLE: ${{ github.event.issue.title }}
+          LABELS: ${{ join(github.event.issue.labels.*.name, ',') }}
+        run: |
+          gh issue edit "$NUMBER" --repo "$REPO" --add-label "source:user"
+          case "$TITLE" in
+            "[제안] "* | "[신고] "*) exit 0 ;;
+          esac
+          prefix="[신고]"
+          case ",$LABELS," in *,type:feat,*) prefix="[제안]" ;; esac
+          # Drop one leading [..] the user may have written, then put ours.
+          rest=$(printf '%s' "$TITLE" | sed -E 's/^\[[^]]*\][[:space:]]*//')
+          gh issue edit "$NUMBER" --repo "$REPO" --title "$prefix $rest"

@@ -1,6 +1,6 @@
 name: 기능 제안
 description: 있으면 좋겠는 기능을 알려 주세요.
-title: "[기능] "
+title: "[제안] "
 labels: ["type:feat", "status:needs-decision"]
 body:
   - type: textarea
