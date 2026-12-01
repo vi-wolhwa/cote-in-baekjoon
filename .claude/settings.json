@@ -17,5 +17,8 @@
       "PowerShell(Remove-Item -Recurse -Force C:\\*)",
       "PowerShell(Format-Volume*)"
     ]
+  },
+  "attribution": {
+    "pr": ""
   }
 }
