@@ -20,12 +20,16 @@ import {
   type TimerMode,
   type TimerState,
 } from './timer';
+import { HelpTip } from './HelpTip';
 import type { TimerAction } from './useTimer';
 
 interface Props {
   state: TimerState;
   now: number;
   update: (action: TimerAction) => void;
+  /** '제출 코드에 풀이 시간 남기기' (#263): can change at any time, even while counting. */
+  comment: boolean;
+  onComment: (on: boolean) => void;
 }
 
 const MODES: { value: TimerMode; label: string }[] = [
@@ -33,7 +37,7 @@ const MODES: { value: TimerMode; label: string }[] = [
   { value: 'timer', label: '타이머' },
 ];
 
-export function TimerPopover({ state, now, update }: Props) {
+export function TimerPopover({ state, now, update, comment, onComment }: Props) {
   const idle = isIdle(state);
   const finished = isFinished(state, now);
   const editing = state.mode === 'timer' && idle;
@@ -78,6 +82,10 @@ export function TimerPopover({ state, now, update }: Props) {
 
       {/* Fixed height: the popover keeps its size in every mode and state. */}
       <div class="timer-body">
+        <HelpTip class="timer-help">
+          풀이 화면을 닫거나 브라우저를 꺼도 기록은 지워지지 않고 일시정지돼요. 다시 열면 자동으로
+          이어서 재요.
+        </HelpTip>
         {editing ? (
           <DurationFields
             durationMs={state.durationMs}
@@ -113,6 +121,34 @@ export function TimerPopover({ state, now, update }: Props) {
           onClick={() => update((s) => reset(s))}
         >
           초기화
+        </button>
+      </div>
+
+      <div class="timer-comment">
+        <span class="timer-comment-label" id="timer-comment-label">
+          제출 코드에 풀이 시간 남기기
+        </span>
+        <HelpTip>
+          <ul>
+            <li>
+              제출하는 코드 맨 위에 풀이 시간을 주석으로 넣어요.
+              <br />
+              <code>// 풀이 시간: 00:25:13</code>
+            </li>
+            <li>기록을 초기화하면 풀이 시간도 초기화돼요.</li>
+          </ul>
+        </HelpTip>
+        <button
+          type="button"
+          role="switch"
+          class={`switch timer-comment-switch${comment ? ' is-on' : ''}`}
+          aria-checked={comment}
+          aria-labelledby="timer-comment-label"
+          onClick={() => onComment(!comment)}
+        >
+          <span class="switch-track" aria-hidden="true">
+            <span class="switch-thumb" />
+          </span>
         </button>
       </div>
     </div>

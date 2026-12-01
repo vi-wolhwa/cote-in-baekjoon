@@ -189,3 +189,14 @@ export async function loadSolutionMode(): Promise<boolean> {
 export function saveSolutionMode(on: boolean) {
   return browser.storage.local.set({ [SOLUTION_KEY]: on });
 }
+
+/** '제출 코드에 풀이 시간 남기기' (#263): off unless chosen; one choice for every problem. */
+export const TIME_COMMENT_KEY = 'ui:timeComment';
+
+export async function loadTimeComment(): Promise<boolean> {
+  return (await get(TIME_COMMENT_KEY)) === true;
+}
+
+export function saveTimeComment(on: boolean) {
+  return browser.storage.local.set({ [TIME_COMMENT_KEY]: on });
+}

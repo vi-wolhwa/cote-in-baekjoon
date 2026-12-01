@@ -7,6 +7,7 @@ import './panels.css';
 import './sidebar.css';
 import './dialogs.css';
 import './timer.css';
+import './help-tip.css';
 import './solution.css';
 import './history.css';
 

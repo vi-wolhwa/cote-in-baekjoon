@@ -108,6 +108,7 @@
 
 /* Tall enough for the tallest state (editing: time, presets and a range note). */
 .timer-body {
+  position: relative;
   height: 116px;
   display: flex;
   flex-direction: column;
@@ -224,4 +225,30 @@
 .timer-actions .btn-primary:hover:not(:disabled),
 .timer-actions .btn-dark:hover:not(:disabled) {
   background: color-mix(in srgb, var(--timer-accent) 12%, transparent);
+}
+
+/* The help icon in the top right corner, its right edge lined up with the mode switch. */
+.timer-body > .help-tip.timer-help {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* '제출 코드에 풀이 시간 남기기' (#263) under the buttons. */
+.timer-comment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--timer-border);
+  font-size: 13px;
+}
+.timer-comment-label {
+  flex: 1;
+}
+.timer-comment .switch {
+  height: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
 }

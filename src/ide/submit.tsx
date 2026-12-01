@@ -7,6 +7,7 @@
 import { clearStatusCache } from './history/useStatusList';
 import { useEffect, useState } from 'preact/hooks';
 import { findBlockedPatterns } from '@/boj/waf';
+import { stampSolveTime } from './solve-time';
 import {
   describeNeedsUser,
   focusSubmitTab,
@@ -76,7 +77,9 @@ export function useSubmit(
 
   /** Always auto-submits: Baekjoon's submit button is pressed for the user (#76). */
   const start = async () => {
-    const source = getSource();
+    const raw = getSource();
+    // The solve time comment, when on (#263): only in the code sent, never in the editor.
+    const source = { ...raw, code: await stampSolveTime(problemId, language, raw.code) };
     setWarnings(findBlockedPatterns(source.code));
     setError(undefined);
     setSince(Date.now());

@@ -98,3 +98,30 @@ function useNow(active: boolean): number {
   }, [active]);
   return active ? now : Date.now();
 }
+
+/** '제출 코드에 풀이 시간 남기기' (#263): one choice for every problem, kept across tabs. */
+export function useTimeComment(): [boolean, (on: boolean) => void] {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    let live = true;
+    store.loadTimeComment().then(
+      (v) => live && setOn(v),
+      () => undefined,
+    );
+    const onChanged = (changes: Record<string, { newValue?: unknown }>, area: string) => {
+      if (area === 'local' && store.TIME_COMMENT_KEY in changes) {
+        setOn(changes[store.TIME_COMMENT_KEY]?.newValue === true);
+      }
+    };
+    browser.storage.onChanged.addListener(onChanged);
+    return () => {
+      live = false;
+      browser.storage.onChanged.removeListener(onChanged);
+    };
+  }, []);
+  const change = (next: boolean) => {
+    setOn(next);
+    store.saveTimeComment(next).catch(() => undefined);
+  };
+  return [on, change];
+}
