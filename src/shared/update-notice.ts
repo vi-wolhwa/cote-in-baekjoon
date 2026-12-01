@@ -41,3 +41,11 @@ export function noticeFor(
 export function releaseUrl(version: string): string {
   return `${REPO_URL}/releases/tag/v${version}`;
 }
+
+/**
+ * All releases, newest first (#275): an update may skip versions, and the notes of the ones in
+ * between are on the same page below.
+ */
+export function releasesUrl(): string {
+  return `${REPO_URL}/releases`;
+}

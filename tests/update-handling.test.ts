@@ -7,6 +7,7 @@ import {
   isUpdateNotice,
   noticeFor,
   releaseUrl,
+  releasesUrl,
 } from '../src/shared/update-notice';
 
 describe('update notice', () => {
@@ -35,6 +36,8 @@ describe('update notice', () => {
     expect(isUpdateNotice({ to: '2' })).toBe(false);
     expect(isUpdateNotice('x')).toBe(false);
     expect(releaseUrl('0.23.0')).toMatch(/\/releases\/tag\/v0\.23\.0$/);
+    // The popup's 변경 내용 opens every release, for updates that skipped versions (#275).
+    expect(releasesUrl()).toMatch(/\/cote-in-baekjoon\/releases$/);
   });
 });
 
