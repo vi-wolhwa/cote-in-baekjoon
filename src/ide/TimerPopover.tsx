@@ -93,9 +93,7 @@ export function TimerPopover({ state, now, update }: Props) {
         {state.mode === 'timer' && !idle && !finished && (
           <p class="timer-note">{describeMinutes(minutes)} 타이머</p>
         )}
-        {finished && (
-          <p class="timer-note timer-done">시간 종료 · 문제를 계속 풀 수 있어요.</p>
-        )}
+        {finished && <p class="timer-note timer-done">시간 종료 · 문제를 계속 풀 수 있어요.</p>}
       </div>
 
       <div class="timer-actions">
