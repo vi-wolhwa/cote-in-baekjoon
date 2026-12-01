@@ -1,125 +1,152 @@
 <div align="center">
 
-<img src="public/icon/128.png" width="96" alt="">
+<img src="public/icon/128.png" width="88" alt="">
 
-# 코딩테스트 in 백준
+<h1>코딩테스트 in 백준</h1>
 
-**백준 문제를 실제 코딩테스트 시험 화면처럼 풀어 보세요.**<br>
-문제 읽기 → 코드 작성 → 예제 실행 → 제출까지, 한 화면에서 끝납니다.
+<p>백준 문제를 코딩테스트 시험 화면에서 풉니다.<br>
+문제 읽기부터 실행, 제출, 채점 결과까지 한 화면에서.</p>
 
-[![Chrome 웹스토어에서 설치](https://img.shields.io/badge/Chrome_웹스토어에서_설치-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn)
+<p>
+<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn"><img src="https://img.shields.io/badge/Chrome_웹스토어에서_설치-263747?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome 웹스토어에서 설치"></a>
+</p>
 
-[![버전](https://img.shields.io/chrome-web-store/v/haamkmjcfncehfmnabiahbdghcemfjmn?label=버전&style=flat-square)](https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn)
+<p>
+<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn"><img src="https://img.shields.io/chrome-web-store/v/haamkmjcfncehfmnabiahbdghcemfjmn?label=버전&color=263747&style=flat-square" alt="버전"></a>
+<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn"><img src="https://img.shields.io/chrome-web-store/users/haamkmjcfncehfmnabiahbdghcemfjmn?label=사용자&color=263747&style=flat-square" alt="사용자 수"></a>
+<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn/reviews"><img src="https://img.shields.io/chrome-web-store/rating/haamkmjcfncehfmnabiahbdghcemfjmn?label=평점&color=263747&style=flat-square" alt="평점"></a>
+</p>
+
+<p>
+<a href="#기능">기능</a> ·
+<a href="#시작하기">시작하기</a> ·
+<a href="#지원-언어">지원 언어</a> ·
+<a href="#자주-묻는-질문">자주 묻는 질문</a> ·
+<a href="https://github.com/vi-wolhwa/cote-in-baekjoon/releases">릴리스</a>
+</p>
 
 <img src="docs/store/screenshots/1-solve.png" alt="왼쪽에 문제, 오른쪽에 에디터와 실행 결과가 있는 풀이 화면">
 
-<sub>백준 온라인 저지(스타트링크)와 관계없는 비공식 프로그램입니다. 최종 채점은 항상 백준에서 이루어집니다.</sub>
+<sub>백준 온라인 저지(스타트링크)와 관계없는 비공식 확장 프로그램입니다. 최종 채점은 항상 백준에서 이루어집니다.</sub>
 
 </div>
 
-## 🙋 이런 분께 추천합니다
+<br>
 
-- ✅ 코딩테스트를 앞두고 **시험과 같은 화면**에서 연습하고 싶은 분
-- ✅ 입출력 코드 없이 **solution 함수만 작성하는 방식**에 익숙해지고 싶은 분
-- ✅ **시간을 재며** 여러 문제를 시험처럼 풀어 보고 싶은 분
-- ✅ 에디터와 백준 사이를 오가며 **복사·붙여넣기** 하는 것이 번거로운 분
-
-## 🚀 3단계로 시작하기
-
-| | |
-|:---:|---|
-| **1️⃣** | [웹스토어](https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn)에서 설치하고 백준 문제 페이지를 엽니다. |
-| **2️⃣** | 문제 메뉴에 생긴 **[코딩테스트]** 버튼을 누릅니다. |
-| **3️⃣** | 코드를 쓰고 **[코드 실행]** 으로 예제를 확인한 뒤 **[제출하기]** 를 누릅니다. |
-
-> 💡 모의 시험은 문제 메뉴의 **[모의시험]** 버튼이나 툴바의 확장 프로그램 아이콘에서 시작합니다.
-
-<img src="docs/store/screenshots/2-entry.png" alt="문제 페이지의 코딩테스트·모의시험 버튼과 툴바 팝업">
-
-## ✨ 주요 기능
-
-### 🖥️ 한 화면에서 풀기
-왼쪽에는 문제와 제출 기록, 오른쪽에는 에디터와 실행 결과가 보입니다. 수식과 예제는 백준과 똑같이 보여 주고, 외국어 문제는 🌐 한국어로 번역해 줍니다(원문 보기 가능).<br>
-🌙 다크·라이트 테마 · ⌨️ sublime·vim·emacs 키맵 · ⏱️ 스톱워치와 타이머
-
-### ▶️ 브라우저에서 바로 실행
-예제와 직접 추가한 테스트 케이스로 실행하고, 통과 여부와 기댓값과의 차이를 보여 줍니다. 실행 환경이 확장 안에 들어 있어 📦 따로 설치할 것이 없고, 코드는 🔒 인터넷이 차단된 격리된 공간에서 실행됩니다.
-
-### 🧩 solution 함수로 풀기
-입출력 코드 없이 solution 함수만 작성하는 코딩테스트 방식으로 풀 수 있습니다. 많이 푼 문제에는 입출력 형식이 미리 준비되어 있고, 예제는 '입출력 예' 표로 보여 줍니다.
-
-### 📝 모의 시험
-난이도와 알고리즘 분류를 골라 시간 제한이 있는 시험 세트(최대 8문제)를 만듭니다. 시험 중에는 아무것도 제출하지 않고, 시험이 끝나면 답안을 백준에 차례로 제출해 결과를 모아 보여 줍니다.
-
-### 📤 백준으로 제출
-[제출하기]를 누르면 백준 제출 페이지가 뒤쪽 탭에서 열려 언어와 코드를 채우고 제출 버튼까지 누릅니다(직전에 잠깐 취소 가능). ⏳ 채점 진행 상황과 ✔️ 결과가 풀이 화면에 바로 나타납니다.
-
-### 📊 제출 기록
-그 문제의 '내 제출', '맞힌 사람', '숏코딩' 목록을 풀이 화면 안에서 봅니다. 공개된 코드를 열어 보고, 내 지난 코드를 에디터로 불러올 수 있습니다.
-
-## 📸 화면 둘러보기
+## 기능
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/store/screenshots/3-solution.png" alt="solution 함수 풀이 화면"></td>
-    <td width="50%"><img src="docs/store/screenshots/4-exam.png" alt="모의 시험 화면"></td>
+    <td width="50%" valign="top">
+      <img src="docs/store/screenshots/3-solution.png" alt="solution 함수 풀이 화면"><br>
+      <b>solution 함수로 풀기</b><br>
+      <sub>입출력 코드 없이 함수만 작성하는 시험 방식. 예제는 '입출력 예' 표로 보여 줍니다.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/store/screenshots/4-exam.png" alt="모의 시험 화면"><br>
+      <b>모의 시험</b><br>
+      <sub>난이도와 분류를 골라 시간 제한이 있는 세트(최대 8문제)를 풀고, 끝나면 한꺼번에 제출합니다.</sub>
+    </td>
   </tr>
   <tr>
-    <td align="center"><b>🧩 solution 함수로 풀기</b></td>
-    <td align="center"><b>📝 모의 시험</b></td>
-  </tr>
-  <tr>
-    <td colspan="2"><img src="docs/store/screenshots/5-history.png" alt="제출 기록 탭"></td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center"><b>📊 제출 기록</b></td>
+    <td width="50%" valign="top">
+      <img src="docs/store/screenshots/5-history.png" alt="제출 기록 탭"><br>
+      <b>제출 기록</b><br>
+      <sub>내 제출, 맞힌 사람, 숏코딩을 풀이 화면 안에서 보고, 지난 코드를 에디터로 불러옵니다.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/store/screenshots/2-entry.png" alt="문제 페이지의 코딩테스트·모의시험 버튼과 툴바 팝업"><br>
+      <b>문제 페이지에서 바로 시작</b><br>
+      <sub>문제 메뉴의 버튼이나 툴바 아이콘 하나로 풀이 화면과 모의 시험을 엽니다.</sub>
+    </td>
   </tr>
 </table>
 
-## 🗣️ 지원 언어
+**브라우저 안에서 실행** — 예제와 직접 추가한 테스트 케이스를 돌려 기댓값과의 차이를 보여 줍니다. 실행 환경이 확장에 들어 있어 따로 설치할 것이 없고, 코드는 인터넷이 막힌 격리 공간에서 돕니다.
 
-| | 언어 |
-|---|---|
-| **▶️ 실행 + 제출** | C · C++ 14/17/20 · Python 3 · Java 8/11 · JavaScript · TypeScript |
-| **📤 작성 + 제출** | Kotlin · Rust · Go · Swift · C# · Ruby |
+**백준으로 제출** — 제출 페이지를 뒤쪽 탭에서 열어 언어와 코드를 채우고 제출합니다. 채점 진행과 결과는 풀이 화면에 바로 나타나고, 맞히면 제출 기록으로 넘어갑니다.
 
-## 🔐 개인정보
+**시험처럼 보이는 문제** — 수식, 표, 예제를 백준과 같게 보여 줍니다. 힌트와 알고리즘 분류는 접힌 채로 두고, 외국어 문제는 한국어로 번역해 줍니다.
 
-- 💾 작성 중인 코드와 테스트 케이스는 **내 브라우저에만** 저장됩니다.
-- 🚫 운영자 서버가 없고, 사용 통계나 광고를 쓰지 않습니다.
-- 🌐 외국어 문제를 번역할 때만 문제 문장을 구글 번역으로 보냅니다. 코드, 아이디, 로그인 정보는 보내지 않습니다.
+**손에 맞는 에디터** — 다크·라이트 테마, sublime·vim·emacs 키맵, 스톱워치와 타이머, 언어별 문법 강조.
 
-자세한 내용은 [개인정보처리방침](docs/privacy.md)에 있습니다.
+## 시작하기
 
-## ⚠️ 알아 두세요
+1. [Chrome 웹스토어](https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn)에서 설치합니다.
+2. 백준 문제 페이지를 열고 문제 메뉴의 **코딩테스트** 버튼을 누릅니다.
+3. 코드를 쓰고 **코드 실행**으로 예제를 확인한 뒤 **제출하기**를 누릅니다.
 
-- 제출과 채점에는 백준 로그인이 필요합니다.
-- 브라우저 실행 결과(시간, 메모리)는 백준 채점과 다를 수 있습니다.
+모의 시험은 문제 메뉴의 **모의시험** 버튼이나 툴바의 확장 아이콘에서 시작합니다. 제출과 채점에는 백준 로그인이 필요합니다.
 
 <details>
-<summary>엣지에서 쓰거나 직접 설치하려면</summary>
+<summary><b>엣지에서 쓰거나 직접 설치하려면</b></summary>
+<br>
 
-- **엣지**: 크롬 웹스토어 페이지에서 '다른 스토어의 확장 허용'을 켜면 그대로 설치할 수 있습니다.
-- **직접 설치**: [릴리스](https://github.com/vi-wolhwa/cote-in-baekjoon/releases)에서 `cote-in-baekjoon-x.y.z-chrome.zip`을 내려받아 압축을 풀고, `chrome://extensions`에서 '개발자 모드'를 켠 뒤 '압축해제된 확장 프로그램을 로드합니다'로 그 폴더를 고릅니다. 이렇게 설치하면 자동 업데이트가 되지 않습니다.
+- **엣지** — 크롬 웹스토어 페이지에서 '다른 스토어의 확장 허용'을 켜면 그대로 설치할 수 있습니다.
+- **직접 설치** — [릴리스](https://github.com/vi-wolhwa/cote-in-baekjoon/releases)에서 `cote-in-baekjoon-x.y.z-chrome.zip`을 받아 압축을 풀고, `chrome://extensions`에서 개발자 모드를 켠 뒤 '압축해제된 확장 프로그램을 로드합니다'로 그 폴더를 고릅니다. 이렇게 설치하면 자동 업데이트가 되지 않습니다.
 
 </details>
 
-## 💬 문의와 제안
+## 지원 언어
 
-[이슈](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/new/choose)에 남겨 주세요. 실행 결과가 백준과 다를 때는 문제 번호와 언어를 함께 알려 주시면 빨리 확인할 수 있습니다.
+| 언어 | 브라우저 실행 | 백준 제출 |
+| :-- | :-: | :-: |
+| C · C++ 14 / 17 / 20 | ✓ | ✓ |
+| Python 3 | ✓ | ✓ |
+| Java 8 / 11 | ✓ | ✓ |
+| JavaScript · TypeScript | ✓ | ✓ |
+| Kotlin · Rust · Go · Swift · C# · Ruby | | ✓ |
 
-## 🙌 기여해 주신 분
+## 자주 묻는 질문
 
-이슈로 제안과 신고를 보내 주신 분들입니다. 감사합니다.
+<details>
+<summary><b>실행 결과가 백준 채점과 달라요</b></summary>
+<br>
+
+브라우저에서 도는 실행 환경은 백준 채점 서버와 다릅니다. 특히 실행 시간과 메모리는 참고용입니다. 정답 여부는 백준 채점 결과를 기준으로 봐 주세요. 출력이 다르게 나온다면 문제 번호와 언어를 적어 [이슈](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/new/choose)로 알려 주세요.
+
+</details>
+
+<details>
+<summary><b>코드와 기록은 어디에 저장되나요</b></summary>
+<br>
+
+작성 중인 코드와 테스트 케이스는 내 브라우저에만 저장됩니다. 운영자 서버가 없고, 사용 통계나 광고를 쓰지 않습니다. 외국어 문제를 번역할 때만 문제 문장을 구글 번역으로 보내며, 코드나 아이디, 로그인 정보는 보내지 않습니다. 자세한 내용은 [개인정보처리방침](docs/privacy.md)에 있습니다.
+
+</details>
+
+<details>
+<summary><b>백준에 요청을 많이 보내지 않나요</b></summary>
+<br>
+
+사용자가 직접 누른 동작에만 백준 페이지를 엽니다. 백그라운드에서 문제를 긁어 오지 않습니다. 제출 직후의 채점 결과 확인, 모의 시험 문제 읽기(최대 8문제, 하나씩), 제출 기록 목록 읽기(하나씩, 1초 이상 간격)만 예외입니다.
+
+</details>
+
+<details>
+<summary><b>제출이 '직접 확인이 필요해요'에서 멈춰요</b></summary>
+<br>
+
+뒤쪽 제출 탭에 보안 확인이 나왔거나, 백준에 로그인되어 있지 않거나, 코드에 백준 방화벽이 막는 문자열이 있는 경우입니다. **직접 확인**을 누르면 그 탭이 앞으로 오고, 거기서 이어서 제출할 수 있습니다.
+
+</details>
+
+## 기여해 주신 분
+
+이슈로 제안과 신고를 보내 주신 분들입니다. 버그나 아이디어는 [이슈](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/new/choose)로 남겨 주세요.
 
 <table>
   <tr>
-    <td align="center"><a href="https://github.com/hyon3034"><img src="https://github.com/hyon3034.png?size=120" width="60" alt=""><br><sub><b>hyon3034</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/236">C++ 시맨틱 하이라이팅 제안</a> · 1.1.0</sub></td>
-    <td align="center"><a href="https://github.com/HyoYoonNam"><img src="https://github.com/HyoYoonNam.png?size=120" width="60" alt=""><br><sub><b>HyoYoonNam</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/252">문제 표 색칠 누락 신고</a> · 1.1.1</sub></td>
+    <td align="center" width="140"><a href="https://github.com/hyon3034"><img src="https://github.com/hyon3034.png?size=120" width="56" alt=""><br><sub><b>hyon3034</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/236">C++ 시맨틱 하이라이팅 제안</a> · 1.1.0</sub></td>
+    <td align="center" width="140"><a href="https://github.com/HyoYoonNam"><img src="https://github.com/HyoYoonNam.png?size=120" width="56" alt=""><br><sub><b>HyoYoonNam</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/252">문제 표 색칠 누락 신고</a> · 1.1.1</sub></td>
   </tr>
 </table>
 
-## 🛠️ 개발
+## 개발
+
+<details>
+<summary><b>빌드와 테스트</b></summary>
+<br>
 
 Node 24가 필요합니다.
 
@@ -130,12 +157,14 @@ npm run build                                   # .output/chrome-mv3
 npm run e2e                                     # Playwright (빌드 후)
 ```
 
-- [기여 안내](.github/CONTRIBUTING.md)
-- [제품 요구사항 (PRD)](docs/PRD.md) · [로드맵](docs/roadmap.md) · [설계 결정 (ADR)](docs/adr/)
-- 함께 들어 있는 오픈소스와 라이선스: 도움말 페이지 아래 "오픈소스 라이선스" 또는 `third_party/licenses/`
+빌드한 `.output/chrome-mv3` 폴더를 `chrome://extensions`에서 '압축해제된 확장 프로그램을 로드합니다'로 불러옵니다.
 
-## 📄 저작권
+</details>
 
-Copyright © 2026 vi-wolhwa. All rights reserved.<br>
-이 저장소의 코드는 공개되어 있지만 오픈소스 라이선스를 부여하지 않습니다. 허락 없이 복제·수정·배포할 수 없습니다.<br>
-확장에 함께 들어 있는 오픈소스(Pyodide, LLVM, TeaVM, OpenJDK javac 등)는 각자의 라이선스를 따릅니다.
+[기여 안내](.github/CONTRIBUTING.md) · [제품 요구사항](docs/PRD.md) · [로드맵](docs/roadmap.md) · [설계 결정](docs/adr/)
+
+<br>
+
+---
+
+<sub>Copyright © 2026 vi-wolhwa. All rights reserved. 이 저장소의 코드는 공개되어 있지만 오픈소스 라이선스를 부여하지 않으며, 허락 없이 복제·수정·배포할 수 없습니다. 확장에 함께 들어 있는 오픈소스(Pyodide, LLVM, TeaVM, OpenJDK javac 등)는 각자의 라이선스를 따르고, 고지는 도움말 페이지의 '오픈소스 라이선스'와 `third_party/licenses/`에 있습니다.</sub>
