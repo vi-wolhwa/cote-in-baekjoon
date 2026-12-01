@@ -1,5 +1,4 @@
 import Foundation
-// 자동 포함: Foundation
 
 func solution(_ n: Int, _ arr: [Int], _ k: [Int], _ name: [String], _ items: [[Int]], _ m: [Int], _ vals: [[Double]], _ words: [String], _ p: [Int]) -> Int {
     return 0

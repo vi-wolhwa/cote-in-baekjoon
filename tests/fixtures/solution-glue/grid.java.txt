@@ -1,5 +1,4 @@
 import java.util.*; import java.io.*;
-// 자동 포함: java.util.*, java.io.*
 
 class Solution {
     public boolean solution(int n, int m, char[][] board) {

@@ -15,19 +15,29 @@ export interface Program {
   prefixLines: number;
   /** Lines of the user's code. */
   userLines: number;
+  /** Lines dropped from the top of the user's code (an old starter note, #264). */
+  skippedLines: number;
 }
+
+/** The note old starter code began with (#264): never run or submitted. */
+const STARTER_NOTE = /^\/\/ 자동 포함: [^\n]*\n(?:[ \t]*\n)?/;
 
 export function buildProgram(glue: GlueId, format: Format, code: string): Program {
   const language = glueLanguage(glue);
   const plan = makePlan(format);
   const prefix = language.prefix;
+  const text = code.replace(/\r\n?/g, '\n');
+  const note = STARTER_NOTE.exec(text)?.[0] ?? '';
   // Trailing blank lines dropped, so the glue always follows after exactly two blank lines.
-  let user = `${code.replace(/\r\n?/g, '\n').replace(/\s+$/, '')}\n`;
+  let user = `${text.slice(note.length).replace(/\s+$/, '')}\n`;
   if (language.user) user = language.user(user);
+  // A blank line between the added includes and the user's code.
+  const head = prefix ? `${prefix}\n` : '';
   return {
-    source: `${prefix}${user}\n\n${language.glue(plan, format.ret)}`,
-    prefixLines: prefix.split('\n').length - 1,
+    source: `${head}${user}\n\n${language.glue(plan, format.ret)}`,
+    prefixLines: head.split('\n').length - 1,
     userLines: user.split('\n').length - 1,
+    skippedLines: note.split('\n').length - 1,
   };
 }
 
@@ -41,7 +51,7 @@ export const GLUE_COMPILE_NOTE =
 /** Where a line of the program came from. */
 function locate(program: Program, line: number): { user: number } | 'glue' {
   const user = line - program.prefixLines;
-  if (user >= 1 && user <= program.userLines) return { user };
+  if (user >= 1 && user <= program.userLines) return { user: user + program.skippedLines };
   return 'glue';
 }
 

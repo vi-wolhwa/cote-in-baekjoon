@@ -1,6 +1,5 @@
 package main
 import (__cib_io "io"; __cib_os "os"; __cib_strconv "strconv")
-// 자동 포함: package main
 
 func solution(a int, b int) int {
     var answer int

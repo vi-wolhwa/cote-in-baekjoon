@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
-// 자동 포함: stdio.h, stdlib.h, string.h, stdbool.h
+
 // 배열은 길이(이름_len)와 함께 받아요.
 // 2차원 배열은 행 수(이름_rows), 행마다의 길이(이름_cols[i])와 함께 받아요.
 

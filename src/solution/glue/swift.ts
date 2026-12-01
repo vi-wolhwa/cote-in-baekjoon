@@ -278,7 +278,7 @@ export function swiftStarter(format: Format): string {
     .map((p) => `_ ${KEYWORDS.has(p.name) ? `\`${p.name}\`` : p.name}: ${SWIFT_TYPES[p.type]}`)
     .join(', ');
   const type = SWIFT_TYPES[format.ret.type];
-  return `// 자동 포함: Foundation\n\nfunc solution(${params}) -> ${type} {\n    return ${PLACEHOLDER[type] ?? '[]'}\n}\n`;
+  return `func solution(${params}) -> ${type} {\n    return ${PLACEHOLDER[type] ?? '[]'}\n}\n`;
 }
 
 export const swiftLanguage: GlueLanguage = {

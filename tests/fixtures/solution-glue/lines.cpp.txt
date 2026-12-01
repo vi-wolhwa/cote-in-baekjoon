@@ -1,6 +1,5 @@
 #include <bits/stdc++.h>
 using namespace std;
-// 자동 포함: bits/stdc++.h, using namespace std
 
 double solution(string title, vector<long long> nums, int k, vector<vector<int>> rows) {
     double answer = 0;

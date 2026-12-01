@@ -1,6 +1,5 @@
 package main
 import (__cib_io "io"; __cib_os "os"; __cib_strconv "strconv")
-// 자동 포함: package main
 
 func solution(t string, n int, ls []string, mid []string, rest []string) []string {
     var answer []string

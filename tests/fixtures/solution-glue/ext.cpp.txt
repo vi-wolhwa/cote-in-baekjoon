@@ -1,6 +1,5 @@
 #include <bits/stdc++.h>
 using namespace std;
-// 자동 포함: bits/stdc++.h, using namespace std
 
 long long solution(int n, vector<int> arr, vector<int> k, vector<string> name, vector<vector<int>> items, vector<long long> m, vector<vector<double>> vals, vector<string> words, vector<int> p) {
     long long answer = 0;

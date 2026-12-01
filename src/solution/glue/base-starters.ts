@@ -37,12 +37,12 @@ export function cppStarter(format: Format): string {
   const type = CPP_TYPES[format.ret.type];
   const answer = placeholder('cpp', format.ret.type);
   const init = answer === '{}' ? `${type} answer;` : `${type} answer = ${answer};`;
-  return `// 자동 포함: bits/stdc++.h, using namespace std\n\n${type} solution(${params}) {\n    ${init}\n    return answer;\n}\n`;
+  return `${type} solution(${params}) {\n    ${init}\n    return answer;\n}\n`;
 }
 
 export function javaStarter(format: Format): string {
   const params = format.params.map((p) => `${JAVA_TYPES[p.type]} ${p.name}`).join(', ');
   const type = JAVA_TYPES[format.ret.type];
   const answer = placeholder('java', format.ret.type);
-  return `// 자동 포함: java.util.*, java.io.*\n\nclass Solution {\n    public ${type} solution(${params}) {\n        ${type} answer = ${answer};\n        return answer;\n    }\n}\n`;
+  return `class Solution {\n    public ${type} solution(${params}) {\n        ${type} answer = ${answer};\n        return answer;\n    }\n}\n`;
 }
