@@ -13,6 +13,7 @@ import {
   isIdle,
   isValidDuration,
   markSeen,
+  overtime,
   pauseForClose,
   resumeOnOpen,
   parseTimer,
@@ -91,17 +92,21 @@ describe('countdown timer', () => {
     expect(displayMs(s, T0 + 10 * MIN)).toBe(20 * MIN);
   });
 
-  it('finishes at zero and stays at zero', () => {
+  it('finishes at zero, then counts the time over up from zero (#265)', () => {
     const s = start(timer(1), T0);
     expect(isFinished(s, T0 + MIN - 1)).toBe(false);
     expect(formatState(s, T0 + MIN - 1)).toBe('00:01');
     expect(isFinished(s, T0 + MIN)).toBe(true);
+    expect(formatState(s, T0 + MIN)).toBe('00:00');
+    expect(formatState(s, T0 + MIN + 1_900)).toBe('00:01');
     expect(remaining(s, T0 + 5 * MIN)).toBe(0);
-    expect(formatState(s, T0 + 5 * MIN)).toBe('00:00');
-    // Cannot start again without a reset; 다시 시작 does that.
+    expect(overtime(s, T0 + 5 * MIN)).toBe(4 * MIN);
+    expect(formatState(s, T0 + 5 * MIN)).toBe('04:00');
+    // Paused and resumed past the end: the whole time is kept.
     const paused = pause(s, T0 + 5 * MIN);
-    expect(paused.elapsedMs).toBe(MIN);
-    expect(start(paused, T0 + 6 * MIN)).toBe(paused);
+    expect(paused.elapsedMs).toBe(5 * MIN);
+    const resumed = start(paused, T0 + 9 * MIN);
+    expect(elapsed(resumed, T0 + 10 * MIN)).toBe(6 * MIN);
     const again = restart(paused, T0 + 6 * MIN);
     expect(again).toMatchObject({ running: true, startedAt: T0 + 6 * MIN, elapsedMs: 0 });
   });
