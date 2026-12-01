@@ -26,6 +26,7 @@ import {
   isCaptureResultMessage,
 } from '@/exam/capture-contract';
 import { handleOpenExamSetup } from '@/exam/open-setup';
+import { initialAfter, NEWS_AFTER_KEY } from '@/shared/news';
 import { isOpenExamSetupMessage } from '@/shared/messages';
 import {
   isJudgeReportMessage,
@@ -57,6 +58,16 @@ export default defineBackground(() => {
     void cleanupStorage().catch((error: unknown) => console.error('[cib] cleanup failed', error));
   browser.runtime.onInstalled.addListener(cleanup);
   // A store update (ADR-0014): the popup says which version arrived; the badge points to it.
+  // 새 소식 (#276): releases from before this install or update never show as unread.
+  browser.runtime.onInstalled.addListener((details) => {
+    const after = initialAfter(details, browser.runtime.getManifest().version);
+    if (!after) return;
+    void browser.storage.local.get(NEWS_AFTER_KEY).then((items) => {
+      if (items[NEWS_AFTER_KEY] === undefined) {
+        return browser.storage.local.set({ [NEWS_AFTER_KEY]: after });
+      }
+    });
+  });
   browser.runtime.onInstalled.addListener((details) => {
     const notice = noticeFor(details, browser.runtime.getManifest().version);
     if (!notice) return;
