@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/vi-wolhwa/cote-in-baekjoon/compare/v1.1.0...v1.1.1) (2026-12-01)
+
+
+### 버그 수정
+
+* **problem:** 문제 표에서 색칠된 셀의 배경색을 그대로 보여 주기 ([#253](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/253)) ([673613f](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/673613f9ef5ec85d3b0e3f9d972bb16502ee1633)), closes [#252](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/252)
+
 ## [1.1.0](https://github.com/vi-wolhwa/cote-in-baekjoon/compare/v1.0.0...v1.1.0) (2026-11-29)
 
 
