@@ -4,7 +4,17 @@
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import * as store from './storage';
-import { initialTimer, isFinished, parseTimer, timerKey, type TimerState } from './timer';
+import {
+  HEARTBEAT_MS,
+  initialTimer,
+  isFinished,
+  markSeen,
+  parseTimer,
+  pause,
+  settle,
+  timerKey,
+  type TimerState,
+} from './timer';
 
 export type TimerAction = (state: TimerState, now: number) => TimerState;
 
@@ -18,7 +28,11 @@ export function useTimer(problemId: number) {
     setState(initialTimer());
     store.loadTimer(problemId).then(
       (saved) => {
-        if (live && saved) setState(saved);
+        if (!live || !saved) return;
+        // Left running by an IDE that closed without pausing it (#266).
+        const settled = settle(saved, Date.now());
+        setState(settled);
+        if (settled !== saved) store.saveTimer(problemId, settled).catch(() => undefined);
       },
       () => undefined,
     );
@@ -42,6 +56,21 @@ export function useTimer(problemId: number) {
     setState(next);
     store.saveTimer(problemId, next).catch(() => undefined);
   };
+
+  // Closing the IDE (돌아가기, closing the tab, leaving the page) pauses it (#266). Switching
+  // to another tab does not: the page stays open.
+  useEffect(() => {
+    const onHide = () => update((s, at) => pause(s, at));
+    window.addEventListener('pagehide', onHide);
+    return () => window.removeEventListener('pagehide', onHide);
+  }, [problemId]);
+
+  // While it runs, mark it as still shown, for when the browser goes away without pagehide.
+  useEffect(() => {
+    if (!state.running) return;
+    const id = setInterval(() => update((s, at) => markSeen(s, at)), HEARTBEAT_MS);
+    return () => clearInterval(id);
+  }, [problemId, state.running]);
 
   const now = useNow(state.running && !isFinished(state, Date.now()));
   return { state, now, update };

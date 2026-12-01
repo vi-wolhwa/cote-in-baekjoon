@@ -15,6 +15,11 @@ export interface TimerState {
   elapsedMs: number;
   /** Countdown length (timer mode). Kept when switching to the stopwatch. */
   durationMs: number;
+  /**
+   * While running: the last time an open IDE showed it (#266). A run whose IDE went away
+   * without saying so (crash, killed browser) is paused at this time when it is opened again.
+   */
+  seenAt?: number;
 }
 
 const MINUTE = 60_000;
@@ -27,6 +32,11 @@ export const DURATION_PRESETS_MIN = [30, 60, 90, 120] as const;
 const MAX_ELAPSED_MS = 100 * 24 * 60 * MINUTE;
 
 export const timerKey = (problemId: number) => `timer:${problemId}`;
+
+/** How often an open IDE marks a running timer as seen (#266). */
+export const HEARTBEAT_MS = 15_000;
+/** A run not seen for this long had its IDE closed: it stopped when it was last seen. */
+export const STALE_MS = 45_000;
 
 export function initialTimer(): TimerState {
   return { mode: 'stopwatch', running: false, elapsedMs: 0, durationMs: DEFAULT_DURATION_MS };
@@ -64,7 +74,21 @@ export function displayMs(s: TimerState, now: number): number {
 
 export function start(s: TimerState, now: number): TimerState {
   if (s.running || isFinished(s, now)) return s;
-  return { ...s, running: true, startedAt: now };
+  return { ...s, running: true, startedAt: now, seenAt: now };
+}
+
+/** An open IDE still shows this run (#266). */
+export function markSeen(s: TimerState, now: number): TimerState {
+  return s.running ? { ...s, seenAt: now } : s;
+}
+
+/**
+ * A stored run whose IDE closed without pausing it (#266): paused when it was last seen. Runs
+ * saved before #266 have no seenAt and keep running.
+ */
+export function settle(s: TimerState, now: number): TimerState {
+  if (!s.running || s.seenAt === undefined || now - s.seenAt <= STALE_MS) return s;
+  return pause(s, Math.max(s.seenAt, s.startedAt ?? s.seenAt));
 }
 
 export function pause(s: TimerState, now: number): TimerState {
@@ -170,6 +194,9 @@ export function parseTimer(v: unknown): TimerState | undefined {
       return undefined;
     }
     state.startedAt = o.startedAt;
+    if (typeof o.seenAt === 'number' && Number.isFinite(o.seenAt) && o.seenAt > 0) {
+      state.seenAt = o.seenAt;
+    }
   }
   return state;
 }

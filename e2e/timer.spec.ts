@@ -155,7 +155,7 @@ test('the popover opens by itself when the countdown ends', async ({ page, exten
   await expect(opened.getByText('시간 종료 · 1분이 지났어요.')).toBeVisible();
 });
 
-test('the timer survives closing the IDE and reloading the problem page', async ({
+test('closing the IDE pauses the timer and keeps its time (#266)', async ({
   context,
   page,
   extensionId,
@@ -178,14 +178,19 @@ test('the timer survives closing the IDE and reloading the problem page', async 
   ide = page.frameLocator('#cib-ide-overlay');
   const badge = ide.getByTestId('timer-badge');
   await expect(badge).toHaveText(/^00:0[1-9]$/);
-  await expect(ide.getByRole('button', { name: '타이머' })).toHaveClass(/is-running/);
+  // Paused when the IDE closed: the time stays put.
+  await expect(ide.getByRole('button', { name: '타이머' })).toHaveClass(/is-paused/);
+  const shown = await badge.textContent();
+  await page.waitForTimeout(1_500);
+  await expect(badge).toHaveText(shown ?? '');
 
   // Kept per problem in storage.local.
   const reader = await context.newPage();
   await reader.goto(`chrome-extension://${extensionId}/popup.html`);
   const stored = await reader.evaluate(() => chrome.storage.local.get('timer:1000'));
   await reader.close();
-  expect(stored['timer:1000']).toMatchObject({ mode: 'stopwatch', running: true, elapsedMs: 0 });
+  expect(stored['timer:1000']).toMatchObject({ mode: 'stopwatch', running: false });
+  expect((stored['timer:1000'] as { elapsedMs: number }).elapsedMs).toBeGreaterThan(900);
 });
 
 test('the popover follows the light theme', async ({ page, extensionId }) => {
