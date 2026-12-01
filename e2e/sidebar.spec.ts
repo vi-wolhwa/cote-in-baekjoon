@@ -12,19 +12,22 @@ test('shows the right sidebar under the top bar, 64px wide', async ({ page, exte
   expect(box).toMatchObject({ x: 1024 - 64, y: 47, width: 64, height: 768 - 47 });
   await expect(sidebar).toHaveCSS('background-color', DARK_PANEL);
 
+  // 새 소식 at the top (#276), then the theme switch and the timer, 12px apart. No links.
+  const bell = sidebar.getByRole('button', { name: /^새 소식/ });
+  expect(await bell.boundingBox()).toMatchObject({ width: 32, height: 32, y: 47 + 16 });
   const toggle = sidebar.getByRole('button', { name: '라이트 테마로 바꾸기' });
   const toggleBox = await toggle.boundingBox();
-  expect(toggleBox).toMatchObject({ width: 32, height: 32, y: 47 + 16 });
-  // Only tools for the problem: the theme switch, then the timer. No links.
-  await expect(sidebar.getByRole('button')).toHaveText(['', '']);
+  expect(toggleBox).toMatchObject({ width: 32, height: 32, y: 47 + 16 + 32 + 12 });
+  await expect(sidebar.getByRole('button')).toHaveText(['', '', '']);
   const names = await sidebar
     .getByRole('button')
     .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
-  expect(names).toEqual(['라이트 테마로 바꾸기', '타이머']);
+  expect(names.slice(1)).toEqual(['라이트 테마로 바꾸기', '타이머']);
+  expect(names[0]).toMatch(/^새 소식/);
   await expect(sidebar.getByRole('link')).toHaveCount(0);
   await expect(sidebar.getByRole('button', { name: '타이머' })).toHaveAttribute('title', '타이머');
   const timerBox = await sidebar.getByRole('button', { name: '타이머' }).boundingBox();
-  expect(timerBox).toMatchObject({ width: 32, height: 32 });
+  expect(timerBox).toMatchObject({ width: 32, height: 32, y: 47 + 16 + 2 * (32 + 12) });
 
   // The top bar holds the extension menu.
   const top = page.getByRole('navigation', { name: '경로' });
