@@ -204,3 +204,54 @@ test('a logged-out submission asks for a login, then submits after it (#248)', a
   await expect(needs).toHaveCount(0);
   await expect(ide.getByTestId('submit-progress')).toBeVisible();
 });
+
+test('the solve time comment goes on top of the code sent, never into the editor (#263)', async ({
+  page,
+  context,
+}) => {
+  await serveBaekjoon(context);
+  const ide = await openIde(page);
+  await typeCode(page, ide, 'console.log(3);');
+  await ide.getByRole('button', { name: '타이머' }).click();
+  const pop = ide.getByRole('dialog', { name: '타이머' });
+  await pop.getByRole('button', { name: '시작' }).click();
+  const toggle = pop.getByRole('switch', { name: '제출 코드에 풀이 시간 남기기' });
+  await expect(toggle).toHaveAttribute('aria-checked', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-checked', 'true');
+
+  // Each help icon shows its tooltip at once, right under the icon.
+  const icons = pop.getByRole('button', { name: '도움말' });
+  await expect(icons).toHaveCount(2);
+  for (const icon of await icons.all()) {
+    await icon.hover();
+    const tip = ide.getByRole('tooltip').filter({ visible: true });
+    await expect(tip).toHaveCount(1);
+    const [i, t] = [await icon.boundingBox(), await tip.boundingBox()];
+    expect(t?.y ?? 0).toBeGreaterThan((i?.y ?? 0) + (i?.height ?? 0));
+    expect(Math.abs((t?.x ?? 0) + (t?.width ?? 0) - ((i?.x ?? 0) + (i?.width ?? 0)))).toBeLessThan(
+      12,
+    );
+  }
+  // The icon in the time area does not stick out past the mode switch.
+  const modes = await pop.getByRole('radiogroup', { name: '종류' }).boundingBox();
+  const top = await icons.first().boundingBox();
+  expect((top?.x ?? 0) + (top?.width ?? 0)).toBeLessThanOrEqual(
+    (modes?.x ?? 0) + (modes?.width ?? 0) + 0.5,
+  );
+
+  await expect(ide.getByTestId('timer-badge')).toHaveText(/^00:0[1-9]$/, { timeout: 5_000 });
+  await submit(context, ide);
+  const sent = await ideFrame(page).evaluate(async () => {
+    const api = (
+      globalThis as unknown as {
+        chrome: {
+          storage: { session: { get(k: string): Promise<Record<string, { code?: string }>> } };
+        };
+      }
+    ).chrome;
+    return (await api.storage.session.get('cib:pending:1000'))['cib:pending:1000']?.code;
+  });
+  expect(sent).toMatch(/^\/\/ 풀이 시간: 00:00:0\d\n\nconsole\.log\(3\);/);
+  await expect(ide.locator('.cm-content')).not.toContainText('풀이 시간');
+});

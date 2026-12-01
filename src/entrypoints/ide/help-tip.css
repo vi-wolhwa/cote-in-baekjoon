@@ -1,0 +1,94 @@
+/* The common help icon and its tooltip (src/ide/HelpTip.tsx, #263). */
+:root {
+  --tip-icon: #b2c0cc;
+  --tip-icon-hover: #ffffff;
+  --tip-bg: #0d1622;
+  --tip-text: #e8eef4;
+  --tip-code: #9fd0ff;
+}
+:root[data-theme='light'] {
+  --tip-icon: #5f7f90;
+  --tip-icon-hover: #263747;
+  --tip-bg: #263747;
+  --tip-text: #ffffff;
+  --tip-code: #b9dcff;
+}
+
+.help-tip {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.help-tip-icon {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tip-icon);
+  font: 700 10px/1 var(--font-ui);
+  cursor: help;
+}
+.help-tip-icon:hover,
+.help-tip-icon:focus-visible {
+  color: var(--tip-icon-hover);
+  outline: none;
+}
+
+/* Under the icon, shown at once: no delay, no fade. */
+.help-tip-box {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 40;
+  width: 248px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--tip-bg);
+  color: var(--tip-text);
+  font: 400 12px/1.6 var(--font-ui);
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  visibility: hidden;
+}
+.help-tip.is-end .help-tip-box {
+  right: -8px;
+}
+.help-tip.is-start .help-tip-box {
+  left: -8px;
+}
+/* The little arrow pointing at the icon's middle. */
+.help-tip-box::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.help-tip.is-end .help-tip-box::before {
+  right: 11px;
+}
+.help-tip.is-start .help-tip-box::before {
+  left: 11px;
+}
+.help-tip:hover .help-tip-box,
+.help-tip-icon:focus-visible + .help-tip-box {
+  visibility: visible;
+}
+.help-tip-box ul {
+  margin: 0;
+  padding-left: 16px;
+}
+.help-tip-box li + li {
+  margin-top: 4px;
+}
+.help-tip-box code {
+  font: 12px var(--font-code);
+  color: var(--tip-code);
+}

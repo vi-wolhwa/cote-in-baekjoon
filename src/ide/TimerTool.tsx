@@ -8,10 +8,11 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { TimerIcon } from './icons';
 import { isActive, isFinished, formatState } from './timer';
 import { TimerPopover } from './TimerPopover';
-import { useTimer } from './useTimer';
+import { useTimeComment, useTimer } from './useTimer';
 
 export function TimerTool({ problemId }: { problemId: number }) {
   const { state, now, update } = useTimer(problemId);
+  const [comment, setComment] = useTimeComment();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -77,7 +78,15 @@ export function TimerTool({ problemId }: { problemId: number }) {
       <p class="visually-hidden" role="status">
         {announcement}
       </p>
-      {open && <TimerPopover state={state} now={now} update={update} />}
+      {open && (
+        <TimerPopover
+          state={state}
+          now={now}
+          update={update}
+          comment={comment}
+          onComment={setComment}
+        />
+      )}
     </div>
   );
 }
