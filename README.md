@@ -31,40 +31,151 @@
 
 ## 기능
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/store/screenshots/3-solution.png" alt="solution 함수 풀이 화면"><br>
-      <b>solution 함수로 풀기</b><br>
-      <sub>입출력 코드 없이 함수만 작성하는 시험 방식. 예제는 '입출력 예' 표로 보여 줍니다.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/store/screenshots/4-exam.png" alt="모의 시험 화면"><br>
-      <b>모의 시험</b><br>
-      <sub>난이도와 분류를 골라 시간 제한이 있는 세트(최대 8문제)를 풀고, 끝나면 한꺼번에 제출합니다.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="docs/store/screenshots/5-history.png" alt="제출 기록 탭"><br>
-      <b>제출 기록</b><br>
-      <sub>내 제출, 맞힌 사람, 숏코딩을 풀이 화면 안에서 보고, 지난 코드를 에디터로 불러옵니다.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/store/screenshots/2-entry.png" alt="문제 페이지의 코딩테스트·모의시험 버튼과 툴바 팝업"><br>
-      <b>문제 페이지에서 바로 시작</b><br>
-      <sub>문제 메뉴의 버튼이나 툴바 아이콘 하나로 풀이 화면과 모의 시험을 엽니다.</sub>
-    </td>
-  </tr>
-</table>
+### 풀기
 
-**브라우저 안에서 실행** — 예제와 직접 추가한 테스트 케이스를 돌려 기댓값과의 차이를 보여 줍니다. 실행 환경이 확장에 들어 있어 따로 설치할 것이 없고, 코드는 인터넷이 막힌 격리 공간에서 돕니다.
+<details>
+<summary><b>문제 페이지에서 바로 시작</b></summary>
+<br>
 
-**백준으로 제출** — 제출 페이지를 뒤쪽 탭에서 열어 언어와 코드를 채우고 제출합니다. 채점 진행과 결과는 풀이 화면에 바로 나타나고, 맞히면 제출 기록으로 넘어갑니다.
+<img src="docs/store/screenshots/2-entry.png" alt="문제 페이지의 코딩테스트·모의시험 버튼과 툴바 팝업">
 
-**시험처럼 보이는 문제** — 수식, 표, 예제를 백준과 같게 보여 줍니다. 힌트와 알고리즘 분류는 접힌 채로 두고, 외국어 문제는 한국어로 번역해 줍니다.
+백준 문제 페이지의 문제 메뉴에 **코딩테스트**와 **모의시험** 버튼이 생깁니다. 툴바의 확장 아이콘을 누르면 지금 보는 문제, 최근에 푼 문제와 결과를 보고 풀이 화면으로 바로 갈 수 있습니다.
 
-**손에 맞는 에디터** — 다크·라이트 테마, sublime·vim·emacs 키맵, 스톱워치와 타이머, 언어별 문법 강조.
+</details>
+
+<details>
+<summary><b>시험과 같은 풀이 화면</b></summary>
+<br>
+
+<img src="docs/store/screenshots/1-solve.png" alt="왼쪽에 문제, 오른쪽에 에디터와 실행 결과가 있는 풀이 화면">
+
+왼쪽에 문제, 오른쪽에 에디터와 실행 결과가 있는 코딩테스트 화면입니다. 수식과 예제는 백준과 같게 보이고, 표에서 색칠된 칸도 그대로 나옵니다. 두 영역의 경계는 끌어서 조절할 수 있고, 기본 폭은 문제 35%입니다. 작성 중인 코드는 자동으로 저장되어 3시간 안에 다시 열면 이어서 쓸 수 있습니다.
+
+</details>
+
+<details>
+<summary><b>브라우저에서 예제 실행</b></summary>
+<br>
+
+<img src="docs/readme/run.png" alt="예제별 입력값, 기댓값, 실행 결과를 보여 주는 실행 결과 탭">
+
+**코드 실행**을 누르면 예제마다 입력값, 기댓값, 실행 결과, 실행 시간을 보여 주고, 결과가 다르면 어떻게 다른지 알려 줍니다. 컴파일러와 인터프리터가 확장 안에 들어 있어 따로 설치할 것이 없습니다. 코드는 인터넷이 막힌 격리 공간에서 돌고, 시간 제한을 넘기면 멈춥니다.
+
+</details>
+
+<details>
+<summary><b>테스트 케이스 추가</b></summary>
+<br>
+
+<img src="docs/readme/testcase.png" alt="예제 아래에 입력과 기댓값을 적는 테스트 케이스 추가 창">
+
+예제만으로 부족하면 **테스트 케이스 추가하기**로 입력과 기댓값을 직접 적습니다. 추가한 케이스는 예제 다음에 함께 실행됩니다.
+
+</details>
+
+<details>
+<summary><b>solution 함수로 풀기</b></summary>
+<br>
+
+<img src="docs/store/screenshots/3-solution.png" alt="solution 함수와 입출력 예 표가 있는 풀이 화면">
+
+입출력 코드 없이 `solution` 함수만 작성하는 시험 방식으로 풀 수 있습니다. 많이 푼 문제는 입출력 형식이 미리 준비되어 있고, 예제는 '입출력 예' 표로 바뀌어 보입니다. 형식이 없는 문제는 직접 정할 수 있습니다. 제출할 때는 입출력 코드를 붙여 백준 형식으로 보냅니다.
+
+</details>
+
+<details>
+<summary><b>외국어 문제 번역</b></summary>
+<br>
+
+<img src="docs/readme/translate.png" alt="영어 문제를 한국어로 번역해 보여 주는 문제 영역">
+
+영어, 일본어 같은 외국어 문제는 열 때 한국어로 번역해 보여 줍니다. **번역**과 **원문**을 오가며 볼 수 있고, 수식과 예제는 번역하지 않습니다. 번역에는 문제 문장만 구글 번역으로 보냅니다.
+
+</details>
+
+<details>
+<summary><b>힌트와 알고리즘 분류</b></summary>
+<br>
+
+<img src="docs/readme/hint.png" alt="펼친 힌트와 알고리즘 분류">
+
+힌트와 알고리즘 분류는 풀이에 영향을 주지 않도록 접힌 채로 시작합니다. 제목을 누르면 펼쳐집니다. 알고리즘 분류는 백준에 로그인한 상태에서만 보입니다.
+
+</details>
+
+### 제출과 기록
+
+<details>
+<summary><b>백준으로 자동 제출</b></summary>
+<br>
+
+<img src="docs/readme/submit.png" alt="채점 결과 탭에 맞았습니다!!가 표시된 모습">
+
+**제출하기**를 누르면 백준 제출 페이지가 뒤쪽 탭에서 열려 언어와 코드를 채우고 제출합니다. 제출 직전에 잠깐 취소할 수 있습니다. 채점 진행과 결과는 풀이 화면의 채점 결과 탭에 바로 나타나고, 끝나면 제출 탭은 저절로 닫힙니다. 보안 확인이 나오거나 로그인이 필요하면 **직접 확인**으로 그 탭을 불러옵니다.
+
+</details>
+
+<details>
+<summary><b>제출 기록</b></summary>
+<br>
+
+<img src="docs/store/screenshots/5-history.png" alt="내 제출 목록이 보이는 제출 기록 탭">
+
+그 문제의 **내 제출**, **맞힌 사람**, **숏코딩** 목록을 풀이 화면 안에서 봅니다. 언어로 거르고, 공개된 코드를 열어 보고, 내 지난 코드를 에디터로 불러올 수 있습니다. 정답을 맞히면 이 탭으로 저절로 넘어갑니다.
+
+</details>
+
+<details>
+<summary><b>모의 시험</b></summary>
+<br>
+
+<img src="docs/store/screenshots/4-exam.png" alt="문제 목록과 남은 시간이 보이는 모의 시험 화면">
+
+난이도와 알고리즘 분류를 골라 최대 8문제, 제한 시간이 있는 시험을 만듭니다. 시험 중에는 아무것도 제출하지 않고 답안만 저장합니다. 시간이 끝나거나 직접 끝내면 답안을 백준에 하나씩 제출하고, 결과를 모아 보여 줍니다. 이미 푼 문제를 빼려면 백준에 로그인한 채로 문제 페이지를 한 번 열어 두면 됩니다.
+
+</details>
+
+### 에디터
+
+<details>
+<summary><b>문법 강조</b></summary>
+<br>
+
+<img src="docs/readme/highlight.png" alt="C++ 코드의 문법 강조">
+
+12개 언어 모두 키워드, 문자열, 숫자뿐 아니라 타입, 함수 호출, `Math`·`std` 같은 내장 객체까지 색을 나눠 보여 줍니다.
+
+</details>
+
+<details>
+<summary><b>키맵과 언어 선택</b></summary>
+<br>
+
+<img src="docs/readme/toolbar.png" alt="solution 함수 스위치, sublime·vim·emacs 키맵, 언어 선택">
+
+에디터 키맵을 sublime, vim, emacs 가운데서 고릅니다. 언어를 바꾸면 언어마다 따로 저장된 코드와 시작 코드로 바뀝니다.
+
+</details>
+
+<details>
+<summary><b>스톱워치와 타이머</b></summary>
+<br>
+
+<img src="docs/readme/timer.png" alt="스톱워치와 타이머를 고르는 시간 측정 창">
+
+오른쪽 막대의 시계 아이콘으로 스톱워치나 타이머를 켭니다. 창을 닫아도 시간은 계속 흐르고, 타이머가 끝나면 창이 다시 열려 알려 줍니다.
+
+</details>
+
+<details>
+<summary><b>다크·라이트 테마</b></summary>
+<br>
+
+<img src="docs/readme/light.png" alt="라이트 테마의 풀이 화면">
+
+오른쪽 막대의 달 아이콘으로 다크와 라이트 테마를 바꿉니다.
+
+</details>
 
 ## 시작하기
 
@@ -73,15 +184,6 @@
 3. 코드를 쓰고 **코드 실행**으로 예제를 확인한 뒤 **제출하기**를 누릅니다.
 
 모의 시험은 문제 메뉴의 **모의시험** 버튼이나 툴바의 확장 아이콘에서 시작합니다. 제출과 채점에는 백준 로그인이 필요합니다.
-
-<details>
-<summary><b>엣지에서 쓰거나 직접 설치하려면</b></summary>
-<br>
-
-- **엣지** — 크롬 웹스토어 페이지에서 '다른 스토어의 확장 허용'을 켜면 그대로 설치할 수 있습니다.
-- **직접 설치** — [릴리스](https://github.com/vi-wolhwa/cote-in-baekjoon/releases)에서 `cote-in-baekjoon-x.y.z-chrome.zip`을 받아 압축을 풀고, `chrome://extensions`에서 개발자 모드를 켠 뒤 '압축해제된 확장 프로그램을 로드합니다'로 그 폴더를 고릅니다. 이렇게 설치하면 자동 업데이트가 되지 않습니다.
-
-</details>
 
 ## 지원 언어
 
@@ -137,29 +239,6 @@
     <td align="center" width="140"><a href="https://github.com/HyoYoonNam"><img src="https://github.com/HyoYoonNam.png?size=120" width="56" alt=""><br><sub><b>HyoYoonNam</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/252">문제 표 색칠 누락 신고</a> · 1.1.1</sub></td>
   </tr>
 </table>
-
-## 개발
-
-<details>
-<summary><b>빌드와 테스트</b></summary>
-<br>
-
-Node 24가 필요합니다.
-
-```bash
-npm ci
-npm run lint && npm run typecheck && npm test   # 린트, 타입, 단위 테스트
-npm run build                                   # .output/chrome-mv3
-npm run e2e                                     # Playwright (빌드 후)
-```
-
-빌드한 `.output/chrome-mv3` 폴더를 `chrome://extensions`에서 '압축해제된 확장 프로그램을 로드합니다'로 불러옵니다.
-
-</details>
-
-[기여 안내](.github/CONTRIBUTING.md) · [제품 요구사항](docs/PRD.md) · [로드맵](docs/roadmap.md) · [설계 결정](docs/adr/)
-
-<br>
 
 ---
 
