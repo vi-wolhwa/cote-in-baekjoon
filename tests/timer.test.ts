@@ -12,6 +12,7 @@ import {
   isFinished,
   isIdle,
   isValidDuration,
+  markSeen,
   parseTimer,
   pause,
   remaining,
@@ -19,7 +20,9 @@ import {
   restart,
   setDuration,
   setMode,
+  settle,
   splitDuration,
+  STALE_MS,
   start,
   timerKey,
   type TimerState,
@@ -152,6 +155,32 @@ describe('formatTime', () => {
   });
 });
 
+describe('closing the IDE (#266)', () => {
+  it('a run starts seen and stays seen while an IDE shows it', () => {
+    const s = start(initialTimer(), T0);
+    expect(s.seenAt).toBe(T0);
+    expect(markSeen(s, T0 + 15_000).seenAt).toBe(T0 + 15_000);
+    expect(markSeen(pause(s, T0 + 5_000), T0 + 15_000)).not.toHaveProperty('seenAt');
+  });
+
+  it('a run its IDE left without pausing stops when it was last seen', () => {
+    const s = markSeen(start(initialTimer(), T0), T0 + 30_000);
+    // Opened again soon (another tab still shows it, or a reload): still running.
+    expect(settle(s, T0 + 30_000 + STALE_MS)).toBe(s);
+    const later = settle(s, T0 + 10 * MIN);
+    expect(later).toMatchObject({ running: false, elapsedMs: 30_000 });
+    expect(later).not.toHaveProperty('seenAt');
+  });
+
+  it('keeps running a run saved before #266 (no seenAt) and paused ones as they are', () => {
+    const old: TimerState = { ...start(initialTimer(), T0) };
+    delete old.seenAt;
+    expect(settle(old, T0 + 10 * MIN)).toBe(old);
+    const paused = pause(start(initialTimer(), T0), T0 + 1_000);
+    expect(settle(paused, T0 + 10 * MIN)).toBe(paused);
+  });
+});
+
 describe('stored timer', () => {
   const valid: TimerState = {
     mode: 'timer',
@@ -167,6 +196,8 @@ describe('stored timer', () => {
 
   it('reads a valid state, also after a JSON round trip', () => {
     expect(parseTimer(valid)).toEqual(valid);
+    expect(parseTimer({ ...valid, seenAt: T0 + 9 })).toEqual({ ...valid, seenAt: T0 + 9 });
+    expect(parseTimer({ ...valid, seenAt: 'x' })).toEqual(valid);
     const paused = pause(valid, T0 + 1_000);
     expect(parseTimer(JSON.parse(JSON.stringify(paused)))).toEqual(paused);
   });
