@@ -114,7 +114,7 @@
 
 <table>
   <tr>
-    <td align="center"><a href="https://github.com/hyon3034"><img src="https://github.com/hyon3034.png?size=120" width="60" alt=""><br><sub><b>hyon3034</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/236">C++ 시맨틱 하이라이팅 제안</a></sub></td>
+    <td align="center"><a href="https://github.com/hyon3034"><img src="https://github.com/hyon3034.png?size=120" width="60" alt=""><br><sub><b>hyon3034</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/236">C++ 시맨틱 하이라이팅 제안</a> · 1.1.0</sub></td>
     <td align="center"><a href="https://github.com/HyoYoonNam"><img src="https://github.com/HyoYoonNam.png?size=120" width="60" alt=""><br><sub><b>HyoYoonNam</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/252">문제 표 색칠 누락 신고</a></sub></td>
   </tr>
 </table>
