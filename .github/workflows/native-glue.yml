@@ -54,7 +54,7 @@ jobs:
       - name: Swift 확인
         id: swift
         run: echo "missing=$(command -v swiftc >/dev/null && echo false || echo true)" >> "$GITHUB_OUTPUT"
-      - uses: swift-actions/setup-swift@v2
+      - uses: swift-actions/setup-swift@v3
         if: steps.swift.outputs.missing == 'true'
         with:
           swift-version: '5.10'
