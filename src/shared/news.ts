@@ -35,7 +35,7 @@ export const NEWS: readonly NewsRelease[] = [
       {
         title: '새 소식 알림',
         body: '오른쪽 패널의 종에서 새 버전과 새 기능 소식을 봐요.',
-        link: `${REPO_URL}/issues/276`,
+        link: pr(282),
       },
       {
         title: '제출 코드에 풀이 시간 주석 추가',
@@ -51,6 +51,11 @@ export const NEWS: readonly NewsRelease[] = [
         title: '풀이 화면을 닫으면 일시정지, 다시 열면 자동 재개',
         body: '풀이 화면을 닫거나 브라우저를 꺼도 스톱워치·타이머가 멈췄다가, 다시 열면 이어서 재요.',
         link: pr(270),
+      },
+      {
+        title: '업데이트 알림에서 모든 릴리스 보기',
+        body: "확장 팝업의 '변경 내용'이 건너뛴 버전까지 볼 수 있는 릴리스 목록을 열어요.",
+        link: pr(279),
       },
     ],
   },
