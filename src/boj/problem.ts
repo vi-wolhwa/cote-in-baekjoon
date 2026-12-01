@@ -115,6 +115,7 @@ function sectionHtml(doc: Document, selector: string): string | undefined {
   const el = doc.querySelector(selector);
   if (!el) return undefined;
   const copy = el.cloneNode(true) as Element;
+  keepCellColors(el, copy);
   restoreMathSource(copy);
   for (const node of copy.querySelectorAll('[src], [href]')) {
     for (const attr of ['src', 'href']) {
@@ -125,6 +126,51 @@ function sectionHtml(doc: Document, selector: string): string | undefined {
     }
   }
   return copy.innerHTML.trim();
+}
+
+/**
+ * Table cells Baekjoon colours are part of the statement ("물에 잠기는 지점을 회색으로", #252).
+ * The colour usually comes from a per-problem stylesheet (`.bg-2468 { background-color: #bbb }`)
+ * that does not travel with the HTML, so write each coloured cell's computed background (its
+ * own, else its row's) onto the copy, with a text colour that stays readable on it. Cells with
+ * no colour, or a near-white one (striped rows), keep the IDE's own look.
+ */
+export function keepCellColors(source: Element, copy: Element) {
+  const view = source.ownerDocument.defaultView;
+  if (!view) return;
+  const from = source.querySelectorAll('td, th');
+  const to = copy.querySelectorAll('td, th');
+  if (from.length !== to.length) return;
+  from.forEach((cell, i) => {
+    const row = cell.parentElement;
+    const rgb =
+      cellColor(view.getComputedStyle(cell).backgroundColor) ??
+      (row?.tagName === 'TR' ? cellColor(view.getComputedStyle(row).backgroundColor) : undefined);
+    const target = to[i] as HTMLElement | undefined;
+    if (!rgb || !target) return;
+    const [r, g, b] = rgb;
+    const light = 0.299 * r + 0.587 * g + 0.114 * b > 140;
+    target.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    target.style.color = light ? 'rgb(34, 34, 34)' : 'rgb(255, 255, 255)';
+  });
+}
+
+/** An opaque, not near-white `rgb()`/`rgba()`/hex colour as [r, g, b]. */
+function cellColor(value: string): [number, number, number] | undefined {
+  const v = value.trim();
+  const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(v)?.[1];
+  const m = /^rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\s*\)$/.exec(v);
+  let parts: string[];
+  if (hex) {
+    const full = hex.length === 3 ? [...hex].map((c) => c + c).join('') : hex;
+    parts = [0, 2, 4].map((i) => String(parseInt(full.slice(i, i + 2), 16)));
+  } else if (m) {
+    if (m[4] !== undefined && Number(m[4]) < 0.5) return undefined;
+    parts = [m[1] ?? '0', m[2] ?? '0', m[3] ?? '0'];
+  } else return undefined;
+  const [r, g, b] = parts.map((n) => Math.min(255, Number(n))) as [number, number, number];
+  if (r >= 240 && g >= 240 && b >= 240) return undefined;
+  return [r, g, b];
 }
 
 /**

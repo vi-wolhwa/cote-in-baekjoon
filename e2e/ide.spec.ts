@@ -211,3 +211,21 @@ test('a selection is not hidden by the current-line highlight', async ({ page, e
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.cm-activeLine')).toHaveCount(1);
 });
+
+test('a table cell coloured by the problem keeps its colour (#252)', async ({ context, page }) => {
+  const html = readFileSync('tests/fixtures/problem-sample.html', 'utf8');
+  await context.route('https://acmicpc.net/**', (route) =>
+    route.request().url() === 'https://acmicpc.net/problem/1000'
+      ? route.fulfill({ contentType: 'text/html; charset=utf-8', body: html })
+      : route.abort(),
+  );
+  await page.goto('https://acmicpc.net/problem/1000');
+  await page.getByRole('button', { name: '코딩테스트' }).click();
+  const ide = page.frameLocator('#cib-ide-overlay');
+  const cells = ide.locator('.problem-html td');
+  await expect(cells.first()).toHaveText('1');
+  await expect(cells.first()).toHaveCSS('background-color', 'rgb(187, 187, 187)');
+  await expect(cells.first()).toHaveCSS('color', 'rgb(34, 34, 34)');
+  // A cell the problem left alone keeps the IDE's own cell colour.
+  expect(await cells.nth(1).getAttribute('style')).toBeNull();
+});
