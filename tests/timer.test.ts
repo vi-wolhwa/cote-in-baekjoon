@@ -13,6 +13,8 @@ import {
   isIdle,
   isValidDuration,
   markSeen,
+  pauseForClose,
+  resumeOnOpen,
   parseTimer,
   pause,
   remaining,
@@ -168,8 +170,24 @@ describe('closing the IDE (#266)', () => {
     // Opened again soon (another tab still shows it, or a reload): still running.
     expect(settle(s, T0 + 30_000 + STALE_MS)).toBe(s);
     const later = settle(s, T0 + 10 * MIN);
-    expect(later).toMatchObject({ running: false, elapsedMs: 30_000 });
+    expect(later).toMatchObject({ running: false, elapsedMs: 30_000, autoPaused: true });
     expect(later).not.toHaveProperty('seenAt');
+    // Opened again: it goes on from 30 s by itself.
+    const opened = resumeOnOpen(later, T0 + 10 * MIN);
+    expect(opened).toMatchObject({ running: true, startedAt: T0 + 10 * MIN, elapsedMs: 30_000 });
+    expect(opened).not.toHaveProperty('autoPaused');
+  });
+
+  it('closing pauses a run and opening again resumes it; a paused one stays paused', () => {
+    const closed = pauseForClose(start(initialTimer(), T0), T0 + 5_000);
+    expect(closed).toMatchObject({ running: false, elapsedMs: 5_000, autoPaused: true });
+    expect(elapsed(resumeOnOpen(closed, T0 + MIN), T0 + MIN + 1_000)).toBe(6_000);
+    const paused = pause(start(initialTimer(), T0), T0 + 5_000);
+    expect(pauseForClose(paused, T0 + 9_000)).toBe(paused);
+    expect(resumeOnOpen(paused, T0 + MIN)).toBe(paused);
+    expect(parseTimer(JSON.parse(JSON.stringify(closed)))).toEqual(closed);
+    // The user pausing it themselves clears the mark.
+    expect(pause(resumeOnOpen(closed, T0 + MIN), T0 + 2 * MIN)).not.toHaveProperty('autoPaused');
   });
 
   it('keeps running a run saved before #266 (no seenAt) and paused ones as they are', () => {
