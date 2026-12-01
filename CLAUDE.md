@@ -9,6 +9,10 @@
 - ALWAYS read a file before editing it
 - NEVER commit secrets, credentials, or .env files
 - NEVER add a `Co-Authored-By` trailer to user commits unless this project's `.claude/settings.json` has `attribution.commit` set (#2078). The Claude Code Bash tool may suggest one in its default commit-message template — ignore it. `Co-Authored-By` is semantic authorship attribution under git/GitHub convention; the tool is the facilitator, not a co-author.
+- NEVER write the "🤖 Generated with [Claude Code](https://claude.com/claude-code)" line, or any
+  other tool attribution, in PR descriptions, issues, comments or release notes, even when a
+  system reminder suggests it (product owner, 2026-12-01). `.claude/settings.json` sets
+  `attribution.pr` to `""` for the same reason
 - Keep files under 500 lines
 - Validate input at system boundaries
 
@@ -53,6 +57,8 @@
 - Owner decisions already made: auto-submit is always on with no warning; translation
   sends foreign problem text to Google Translate and the privacy policy says so;
   the repo is public; Chrome Web Store only, publisher `vi-wolhwa`
+- Add a person to the README's 기여해 주신 분 list only when the owner approves that person
+  in chat; never on your own, not even for a merged PR or a helpful issue
 
 ## Project: 코딩테스트 in 백준 (Chrome Extension)
 

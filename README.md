@@ -108,6 +108,17 @@
 
 [이슈](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/new/choose)에 남겨 주세요. 실행 결과가 백준과 다를 때는 문제 번호와 언어를 함께 알려 주시면 빨리 확인할 수 있습니다.
 
+## 🙌 기여해 주신 분
+
+이슈로 제안과 신고를 보내 주신 분들입니다. 감사합니다.
+
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/hyon3034"><img src="https://github.com/hyon3034.png?size=120" width="60" alt=""><br><sub><b>hyon3034</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/236">C++ 시맨틱 하이라이팅 제안</a></sub></td>
+    <td align="center"><a href="https://github.com/HyoYoonNam"><img src="https://github.com/HyoYoonNam.png?size=120" width="60" alt=""><br><sub><b>HyoYoonNam</b></sub></a><br><sub><a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/252">문제 표 색칠 누락 신고</a></sub></td>
+  </tr>
+</table>
+
 ## 🛠️ 개발
 
 Node 24가 필요합니다.
