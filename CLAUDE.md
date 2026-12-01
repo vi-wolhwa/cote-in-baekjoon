@@ -113,6 +113,8 @@ milestones: `docs/roadmap.md`. Repo: `vi-wolhwa/cote-in-baekjoon` (public).
 
 - Full rules: ADR-0016 and `.github/CONTRIBUTING.md` (branches, commits, PRs, labels),
   `docs/ops/maintenance.md` (triage, severity, release checklist)
+- Issue titles start with one bracketed kind: `[기능]` `[버그]` `[개선]` `[문서]` `[배포]` `[운영]`
+  `[조사]` `[검증]`, no version (CONTRIBUTING §6); users' issues get `source:user`
 - Conventional Commits with Korean subjects, squash merge; PR title = changelog line.
   One PR = one issue = one logical change; refactors in their own PR
 - Since 1.0.0: work goes into version milestones `v1.1`, `v1.2` …; the release-please PR

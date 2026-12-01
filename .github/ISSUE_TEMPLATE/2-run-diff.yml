@@ -1,6 +1,6 @@
 name: 실행 결과가 백준과 달라요
 description: 브라우저 실행 결과와 백준 채점 결과가 다를 때
-title: "[실행 차이] "
+title: "[버그] 실행 결과 차이: "
 labels: ["type:fix", "area:runner", "triage"]
 body:
   - type: markdown

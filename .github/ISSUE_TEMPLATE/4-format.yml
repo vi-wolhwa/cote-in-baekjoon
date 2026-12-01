@@ -1,6 +1,6 @@
 name: 입출력 형식 오류 신고
 description: solution 함수로 풀 때 문제의 입출력 형식이 틀렸으면 알려 주세요. 확인한 뒤 다음 버전에서 고칩니다.
-title: "[형식] "
+title: "[버그] 입출력 형식: "
 labels: ["type:fix", "area:runner", "triage"]
 body:
   - type: markdown

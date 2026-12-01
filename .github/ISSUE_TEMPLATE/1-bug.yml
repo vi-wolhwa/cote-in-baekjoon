@@ -1,6 +1,6 @@
 name: 문제 신고
 description: 잘 안 되는 것이 있으면 알려 주세요. 1분이면 됩니다.
-title: "[신고] "
+title: "[버그] "
 labels: ["type:fix", "triage"]
 body:
   - type: markdown
