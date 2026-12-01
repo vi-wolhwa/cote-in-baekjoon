@@ -10,7 +10,8 @@ import {
   isFinished,
   markSeen,
   parseTimer,
-  pause,
+  pauseForClose,
+  resumeOnOpen,
   settle,
   timerKey,
   type TimerState,
@@ -29,10 +30,13 @@ export function useTimer(problemId: number) {
     store.loadTimer(problemId).then(
       (saved) => {
         if (!live || !saved) return;
-        // Left running by an IDE that closed without pausing it (#266).
-        const settled = settle(saved, Date.now());
-        setState(settled);
-        if (settled !== saved) store.saveTimer(problemId, settled).catch(() => undefined);
+        // Paused when its IDE closed (or left running by one that went away without saying
+        // so): it goes on now that it is open again (#266).
+        const now = Date.now();
+        const opened = resumeOnOpen(settle(saved, now), now);
+        current.current = opened;
+        setState(opened);
+        if (opened !== saved) store.saveTimer(problemId, opened).catch(() => undefined);
       },
       () => undefined,
     );
@@ -40,7 +44,12 @@ export function useTimer(problemId: number) {
     const key = timerKey(problemId);
     const onChanged = (changes: Record<string, { newValue?: unknown }>, area: string) => {
       if (area !== 'local' || problemId <= 0 || !(key in changes)) return;
-      setState(parseTimer(changes[key]?.newValue) ?? initialTimer());
+      const next = parseTimer(changes[key]?.newValue) ?? initialTimer();
+      // Another IDE showing it closed: this one is still open, so it keeps going.
+      if (next.autoPaused) {
+        current.current = next;
+        update((s, at) => resumeOnOpen(s, at));
+      } else setState(next);
     };
     browser.storage.onChanged.addListener(onChanged);
     return () => {
@@ -60,7 +69,7 @@ export function useTimer(problemId: number) {
   // Closing the IDE (돌아가기, closing the tab, leaving the page) pauses it (#266). Switching
   // to another tab does not: the page stays open.
   useEffect(() => {
-    const onHide = () => update((s, at) => pause(s, at));
+    const onHide = () => update((s, at) => pauseForClose(s, at));
     window.addEventListener('pagehide', onHide);
     return () => window.removeEventListener('pagehide', onHide);
   }, [problemId]);

@@ -20,6 +20,8 @@ export interface TimerState {
    * without saying so (crash, killed browser) is paused at this time when it is opened again.
    */
   seenAt?: number;
+  /** While paused: it was running when its IDE closed, so it resumes when opened again. */
+  autoPaused?: boolean;
 }
 
 const MINUTE = 60_000;
@@ -74,7 +76,19 @@ export function displayMs(s: TimerState, now: number): number {
 
 export function start(s: TimerState, now: number): TimerState {
   if (s.running || isFinished(s, now)) return s;
-  return { ...s, running: true, startedAt: now, seenAt: now };
+  const next: TimerState = { ...s, running: true, startedAt: now, seenAt: now };
+  delete next.autoPaused;
+  return next;
+}
+
+/** Its IDE closed while it ran (#266): paused, and marked to resume when opened again. */
+export function pauseForClose(s: TimerState, at: number): TimerState {
+  return s.running ? { ...pause(s, at), autoPaused: true } : s;
+}
+
+/** Opened again after its IDE closed while it ran: it goes on by itself. */
+export function resumeOnOpen(s: TimerState, now: number): TimerState {
+  return s.autoPaused && !s.running ? start(s, now) : s;
 }
 
 /** An open IDE still shows this run (#266). */
@@ -83,12 +97,12 @@ export function markSeen(s: TimerState, now: number): TimerState {
 }
 
 /**
- * A stored run whose IDE closed without pausing it (#266): paused when it was last seen. Runs
- * saved before #266 have no seenAt and keep running.
+ * A stored run whose IDE closed without pausing it (#266): counted up to when it was last
+ * seen, as if paused then. Runs saved before #266 have no seenAt and keep running.
  */
 export function settle(s: TimerState, now: number): TimerState {
   if (!s.running || s.seenAt === undefined || now - s.seenAt <= STALE_MS) return s;
-  return pause(s, Math.max(s.seenAt, s.startedAt ?? s.seenAt));
+  return pauseForClose(s, Math.max(s.seenAt, s.startedAt ?? s.seenAt));
 }
 
 export function pause(s: TimerState, now: number): TimerState {
@@ -197,6 +211,8 @@ export function parseTimer(v: unknown): TimerState | undefined {
     if (typeof o.seenAt === 'number' && Number.isFinite(o.seenAt) && o.seenAt > 0) {
       state.seenAt = o.seenAt;
     }
+  } else if (o.autoPaused === true) {
+    state.autoPaused = true;
   }
   return state;
 }
