@@ -11,9 +11,7 @@
 <a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn"><img src="https://img.shields.io/badge/Chrome_웹스토어에서_설치-263747?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome 웹스토어에서 설치"></a>
 </p>
 
-<p>
-<a href="https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn"><img src="https://img.shields.io/chrome-web-store/v/haamkmjcfncehfmnabiahbdghcemfjmn?label=버전&style=flat-square" alt="버전"></a>
-</p>
+[![버전](https://img.shields.io/chrome-web-store/v/haamkmjcfncehfmnabiahbdghcemfjmn?label=버전&style=flat-square)](https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn)
 
 <p>
 <a href="#기능">기능</a> ·
