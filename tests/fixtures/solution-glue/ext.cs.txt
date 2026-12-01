@@ -1,5 +1,4 @@
 using System; using System.Collections.Generic; using System.Linq; using System.Text;
-// 자동 포함: System, System.Collections.Generic, System.Linq, System.Text
 
 public class Solution {
     public long solution(int n, int[] arr, int[] k, string[] name, int[][] items, long[] m, double[][] vals, string[] words, int[] p) {

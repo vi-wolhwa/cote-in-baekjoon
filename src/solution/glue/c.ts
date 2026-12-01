@@ -361,7 +361,7 @@ export function cStarter(format: Format): string {
   const type = format.ret.type;
   const ret = RET_TYPES[type];
   const shapes = format.params.map(shape);
-  const comments = ['// 자동 포함: stdio.h, stdlib.h, string.h, stdbool.h'];
+  const comments: string[] = [];
   if (shapes.includes('array')) comments.push('// 배열은 길이(이름_len)와 함께 받아요.');
   if (shapes.includes('chars'))
     comments.push('// 문자 격자는 행마다 문자열이고, 행 수(이름_rows)와 함께 받아요.');
@@ -394,7 +394,8 @@ export function cStarter(format: Format): string {
   }
   const params = [...starterParams(format), ...extra];
   const lines = [...init, 'return answer;'].map((l) => `    ${l}`).join('\n');
-  return `${comments.join('\n')}\n\n${ret} solution(${params.length ? params.join(', ') : 'void'}) {\n${lines}\n}\n`;
+  const head = comments.length > 0 ? `${comments.join('\n')}\n\n` : '';
+  return `${head}${ret} solution(${params.length ? params.join(', ') : 'void'}) {\n${lines}\n}\n`;
 }
 
 export const cLanguage: GlueLanguage = {

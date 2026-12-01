@@ -135,18 +135,32 @@ describe('buildProgram', () => {
 
     const cpp = buildProgram('cpp', AB, 'int solution(int a, int b) {\n  return a + b;\n}\n');
     expect(
-      cpp.source.startsWith('#include <bits/stdc++.h>\nusing namespace std;\nint solution'),
+      cpp.source.startsWith('#include <bits/stdc++.h>\nusing namespace std;\n\nint solution'),
     ).toBe(true);
-    expect(cpp).toMatchObject({ prefixLines: 2, userLines: 3 });
+    expect(cpp).toMatchObject({ prefixLines: 3, userLines: 3 });
 
     const java = buildProgram('java', AB, 'public class Solution {}');
-    expect(java.source.split('\n')[1]).toBe('       class Solution {}');
+    expect(java.source.split('\n')[2]).toBe('       class Solution {}');
     expect(java.source).toContain('public class Main {');
-    expect(java.prefixLines).toBe(1);
+    expect(java.prefixLines).toBe(2);
 
     const c = buildProgram('c', AB, 'int solution(int a, int b) {\n  return a + b;\n}\n');
-    expect(c.source).toMatch(/^#include <stdio.h>\n(#include <\w+\.h>\n){3}int solution/);
-    expect(c).toMatchObject({ prefixLines: 4, userLines: 3 });
+    expect(c.source).toMatch(/^#include <stdio.h>\n(#include <\w+\.h>\n){3}\nint solution/);
+    expect(c).toMatchObject({ prefixLines: 5, userLines: 3 });
+  });
+
+  it('drops the note old starter code began with, keeping editor line numbers (#264)', () => {
+    const code =
+      '// 자동 포함: bits/stdc++.h, using namespace std\n\nint solution(int a, int b) {\n  return a + c;\n}\n';
+    const cpp = buildProgram('cpp', AB, code);
+    expect(cpp.source).not.toContain('자동 포함');
+    expect(cpp).toMatchObject({ prefixLines: 3, userLines: 3, skippedLines: 2 });
+    // Line 2 of the user's code in the program is line 4 in the editor.
+    const out = mapRunMessages('cpp', cpp, {
+      compileError: `solution.cpp:${cpp.prefixLines + 2}:14: error: x`,
+      stderr: '',
+    });
+    expect(out.compileError).toContain('solution.cpp:4:14');
   });
 
   it('prefixes every name the glue declares where user code could see it with __cib_', () => {
@@ -214,7 +228,7 @@ describe('starterCode', () => {
   it('drops a package clause written in Go code', () => {
     const go = buildProgram('go', AB, 'package main\n\nfunc solution(a int, b int) int {}');
     expect(go.source.match(/^package main$/gm)).toHaveLength(1);
-    expect(go.prefixLines).toBe(2);
+    expect(go.prefixLines).toBe(3);
     expect(go.userLines).toBe(3);
   });
 });
@@ -225,7 +239,7 @@ describe('mapRunMessages', () => {
   it('moves C++ line numbers back to the user code', () => {
     const out = mapRunMessages('cpp', cpp, {
       compileError:
-        "solution.cpp:4:14: error: use of undeclared identifier 'c'\n    4 |   return a + c;\n      |              ^",
+        "solution.cpp:5:14: error: use of undeclared identifier 'c'\n    5 |   return a + c;\n      |              ^",
       stderr: '',
     });
     expect(out.compileError).toBe(
@@ -236,7 +250,7 @@ describe('mapRunMessages', () => {
   it('moves C line numbers back to the user code', () => {
     const c = buildProgram('c', AB, 'int solution(int a, int b) {\n  return a + c;\n}\n');
     const out = mapRunMessages('cpp', c, {
-      compileError: `solution.c:6:14: error: use of undeclared identifier 'c'\n    6 |   return a + c;\n      |              ^\nsolution.c:${c.prefixLines + c.userLines + 30}:9: error: too many arguments`,
+      compileError: `solution.c:7:14: error: use of undeclared identifier 'c'\n    7 |   return a + c;\n      |              ^\nsolution.c:${c.prefixLines + c.userLines + 30}:9: error: too many arguments`,
       stderr: '',
     });
     expect(out.compileError).toContain(
@@ -264,7 +278,7 @@ describe('mapRunMessages', () => {
     );
     expect(
       mapRunMessages('java', java, {
-        compileError: 'Main.java:3: error: cannot find symbol',
+        compileError: 'Main.java:4: error: cannot find symbol',
         stderr: '',
       }).compileError,
     ).toBe('Solution.java:2: error: cannot find symbol');

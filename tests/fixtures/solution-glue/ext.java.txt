@@ -1,5 +1,4 @@
 import java.util.*; import java.io.*;
-// 자동 포함: java.util.*, java.io.*
 
 class Solution {
     public long solution(int n, int[] arr, int[] k, String[] name, int[][] items, long[] m, double[][] vals, String[] words, int[] p) {

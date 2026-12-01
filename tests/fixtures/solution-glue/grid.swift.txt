@@ -1,5 +1,4 @@
 import Foundation
-// 자동 포함: Foundation
 
 func solution(_ n: Int, _ m: Int, _ board: [String]) -> Bool {
     return true

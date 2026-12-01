@@ -1,6 +1,5 @@
 #include <bits/stdc++.h>
 using namespace std;
-// 자동 포함: bits/stdc++.h, using namespace std
 
 int solution(int a, int b) {
     int answer = 0;

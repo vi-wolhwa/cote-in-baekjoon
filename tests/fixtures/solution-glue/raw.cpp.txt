@@ -1,6 +1,5 @@
 #include <bits/stdc++.h>
 using namespace std;
-// 자동 포함: bits/stdc++.h, using namespace std
 
 vector<string> solution(string t, int n, vector<string> ls, vector<string> mid, vector<string> rest) {
     vector<string> answer;

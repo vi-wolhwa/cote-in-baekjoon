@@ -1,5 +1,4 @@
 import java.util.*; import java.io.*;
-// 자동 포함: java.util.*, java.io.*
 
 class Solution {
     public String[] solution(String t, int n, String[] ls, String[] mid, String[] rest) {

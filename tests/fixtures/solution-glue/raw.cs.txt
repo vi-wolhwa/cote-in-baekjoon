@@ -1,5 +1,4 @@
 using System; using System.Collections.Generic; using System.Linq; using System.Text;
-// 자동 포함: System, System.Collections.Generic, System.Linq, System.Text
 
 public class Solution {
     public string[] solution(string t, int n, string[] ls, string[] mid, string[] rest) {
