@@ -1,7 +1,13 @@
 // @vitest-environment happy-dom
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { parseProblem, parseProblemId, parseTags, parseTimeLimitMs } from '@/boj/problem';
+import {
+  keepCellColors,
+  parseProblem,
+  parseProblemId,
+  parseTags,
+  parseTimeLimitMs,
+} from '@/boj/problem';
 import { outputsMatch } from '@/runner/compare';
 
 const html = readFileSync('tests/fixtures/problem-sample.html', 'utf8');
@@ -120,5 +126,39 @@ describe('formulas already rendered by Baekjoon', () => {
     const p = parseProblem(doc(), 'https://acmicpc.net/problem/2');
     expect(p?.sections.input).toContain('<math');
     expect(p?.sections.input).not.toContain('mjx-container');
+  });
+});
+
+describe('keepCellColors (#252)', () => {
+  it('writes the computed background of coloured cells onto the copy', () => {
+    document.head.innerHTML = '<style>.bg-2468 { background-color: #bbb; }</style>';
+    document.body.innerHTML = `<div id="d"><table>
+      <tr><td class="bg-2468">6</td><td>8</td><td style="background-color: rgb(255, 255, 0)">2</td></tr>
+      <tr style="background-color: #224"><td>1</td><td style="background-color: #f9f9f9">2</td>
+      <td style="background-color: rgba(0, 0, 0, 0.1)">3</td></tr></table></div>`;
+    const source = document.getElementById('d') as Element;
+    const copy = source.cloneNode(true) as Element;
+    keepCellColors(source, copy);
+    const cells = [...copy.querySelectorAll('td')].map((td) => td.getAttribute('style') ?? '');
+    expect(cells[0]).toContain('background-color: rgb(187, 187, 187)');
+    expect(cells[0]).toContain('color: rgb(34, 34, 34)');
+    expect(cells[1]).toBe('');
+    expect(cells[2]).toContain('background-color: rgb(255, 255, 0)');
+    // The row's colour when the cell has none; light text on a dark colour.
+    expect(cells[3]).toContain('background-color: rgb(34, 34, 68)');
+    expect(cells[3]).toContain('color: rgb(255, 255, 255)');
+    // Near-white stripes and faint tints keep the IDE's own look… on the cells' own value.
+    expect(cells[4]).not.toContain('249');
+    expect(cells[5]).not.toContain('0.1');
+  });
+
+  it('does nothing without a window (a parsed, detached document)', () => {
+    const doc = new DOMParser().parseFromString(
+      '<div id="d"><table><tr><td style="background-color: #bbb">1</td></tr></table></div>',
+      'text/html',
+    );
+    const source = doc.getElementById('d') as Element;
+    const copy = source.cloneNode(true) as Element;
+    expect(() => keepCellColors(source, copy)).not.toThrow();
   });
 });
