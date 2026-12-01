@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.2.0](https://github.com/vi-wolhwa/cote-in-baekjoon/compare/v1.1.1...v1.2.0) (2026-12-01)
+
+
+### 기능
+
+* **news:** 1.2.0 새 소식 정리 ([#283](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/283)) ([419309b](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/419309b0d832d6d0708b362367b2cd3236e5841b))
+* **popup:** 새 버전 알림의 '변경 내용'을 릴리스 목록으로 연결 ([#279](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/279)) ([f2d83d8](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/f2d83d8ed793b74aba394f6b2f7ceb87dde17ac7)), closes [#275](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/275)
+* **timer:** 제출 코드 맨 위에 풀이 시간을 주석으로 남기기 ([#272](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/272)) ([7dd2ab8](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/7dd2ab88f8546d8e37151b92c947177d9195bcb8))
+* **timer:** 타이머가 끝나도 넘긴 시간을 빨갛게 계속 재기 ([#271](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/271)) ([c4eb43d](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/c4eb43d57b7756ca6d64c72d90253ebfcde40372))
+* **timer:** 풀이 화면을 다시 열면 스톱워치·타이머를 자동으로 재개 ([#270](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/270)) ([e1f4ab6](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/e1f4ab662309e2373296469d461cf12f52a6430c))
+* **timer:** 풀이 화면을 닫으면 스톱워치·타이머를 일시정지 ([#269](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/269)) ([00753ce](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/00753ce0698fc52e4213328a069e5e0d03135831)), closes [#266](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/266)
+* **ui:** 오른쪽 패널의 종 아이콘으로 새 소식 알리기 ([#282](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/282)) ([ed0266d](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/ed0266d6d6e96b132bdf3f08f3328537dc34dab1))
+
+
+### 버그 수정
+
+* **solution:** 제출 코드에서 '자동 포함' 안내 주석 빼기 ([#267](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/267)) ([ccab890](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/ccab8900622b31c3603ca1b0c6c1d1c32fea3c79)), closes [#264](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/264)
+
 ## [1.1.1](https://github.com/vi-wolhwa/cote-in-baekjoon/compare/v1.1.0...v1.1.1) (2026-12-01)
 
 
