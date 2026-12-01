@@ -54,6 +54,8 @@ test('stopwatch: starts by default, counts, pauses and resets', async ({ page, e
   await page.clock.runFor(30_000);
   await expect(display).toHaveText('1:01:05');
   await expect(button).toHaveClass(/is-paused/);
+  // Paused, the main button resumes.
+  await expect(pop.getByRole('button', { name: '재개' })).toBeVisible();
 
   await pop.getByRole('button', { name: '초기화' }).click();
   await expect(display).toHaveText('00:00');
@@ -64,7 +66,7 @@ test('stopwatch: starts by default, counts, pauses and resets', async ({ page, e
   await expect(pop).toHaveCount(0);
 });
 
-test('timer: 30분 by default, quick picks, and 시간 종료 at zero', async ({
+test('timer: 30분 by default, quick picks, and the time over in red after zero', async ({
   page,
   extensionId,
 }) => {
@@ -100,17 +102,27 @@ test('timer: 30분 by default, quick picks, and 시간 종료 at zero', async ({
   await page.clock.runFor(59_000);
   await expect(display).toHaveText('00:01');
   await page.clock.runFor(2_000);
-  await expect(display).toHaveText('00:00');
-  await expect(pop.getByText('시간 종료 · 1분이 지났어요.')).toBeVisible();
+  // Past zero it counts the time over up again (the test clock also runs on its own).
+  await expect(display).toHaveText(/^00:0\d$/);
+  await expect(pop.getByText('시간 종료 · 문제를 계속 풀 수 있어요.')).toBeVisible();
   await expect(display).toHaveCSS('color', 'rgb(255, 123, 123)');
-  const button = page.getByRole('button', { name: '타이머' });
-  await expect(page.getByTestId('timer-badge')).toHaveClass(/is-done/);
+  const badge = page.getByTestId('timer-badge');
+  await expect(badge).toHaveClass(/is-done/);
+  // No blinking (#265).
+  await expect(badge).toHaveCSS('animation-name', 'none');
   await expect(page.getByRole('status').filter({ hasText: '시간 종료' })).toHaveCount(1);
 
-  await pop.getByRole('button', { name: '다시 시작' }).click();
-  await expect(display).toHaveText('01:00');
-  await expect(page.getByTestId('timer-badge')).toHaveClass(/is-running/);
-  await expect(button).toHaveCount(1);
+  // It does not stop at zero: the time over counts up in red, and can be paused.
+  await page.clock.runFor(65_000);
+  await expect(display).toHaveText(/^01:\d\d$/);
+  await expect(badge).toHaveText(/^01:\d\d$/);
+  await pop.getByRole('button', { name: '일시정지' }).click();
+  const paused = await display.textContent();
+  await page.clock.runFor(10_000);
+  await expect(display).toHaveText(paused ?? '');
+  await pop.getByRole('button', { name: '재개' }).click();
+  await page.clock.runFor(5_000);
+  await expect(display).not.toHaveText(paused ?? '');
 });
 
 test('the popover keeps one height in every mode and state', async ({ page, extensionId }) => {
@@ -131,7 +143,7 @@ test('the popover keeps one height in every mode and state', async ({ page, exte
   await pop.getByRole('button', { name: '시작' }).click();
   expect(await height()).toBe(stopwatch);
   await page.clock.runFor(61_000);
-  await expect(pop.getByText('시간 종료 · 1분이 지났어요.')).toBeVisible();
+  await expect(pop.getByText('시간 종료 · 문제를 계속 풀 수 있어요.')).toBeVisible();
   expect(await height()).toBe(stopwatch);
 
   // The sidebar button keeps its size; the time shows under it.
@@ -152,7 +164,7 @@ test('the popover opens by itself when the countdown ends', async ({ page, exten
   await page.clock.runFor(61_000);
   const opened = page.getByRole('dialog', { name: '타이머' });
   await expect(opened).toBeVisible();
-  await expect(opened.getByText('시간 종료 · 1분이 지났어요.')).toBeVisible();
+  await expect(opened.getByText('시간 종료 · 문제를 계속 풀 수 있어요.')).toBeVisible();
 });
 
 test('closing the IDE pauses the timer and opening it again resumes it (#266)', async ({

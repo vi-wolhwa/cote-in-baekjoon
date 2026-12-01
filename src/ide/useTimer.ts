@@ -7,7 +7,6 @@ import * as store from './storage';
 import {
   HEARTBEAT_MS,
   initialTimer,
-  isFinished,
   markSeen,
   parseTimer,
   pauseForClose,
@@ -81,7 +80,7 @@ export function useTimer(problemId: number) {
     return () => clearInterval(id);
   }, [problemId, state.running]);
 
-  const now = useNow(state.running && !isFinished(state, Date.now()));
+  const now = useNow(state.running);
   return { state, now, update };
 }
 

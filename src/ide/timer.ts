@@ -54,9 +54,14 @@ export function remaining(s: TimerState, now: number): number {
   return Math.max(0, s.durationMs - elapsed(s, now));
 }
 
-/** The countdown reached 0. A stopwatch never finishes. */
+/** The countdown reached 0. A stopwatch never finishes. It keeps counting past it (#265). */
 export function isFinished(s: TimerState, now: number): boolean {
   return s.mode === 'timer' && elapsed(s, now) >= s.durationMs;
+}
+
+/** Time past the end of a countdown, shown in red counting up (#265). */
+export function overtime(s: TimerState, now: number): number {
+  return s.mode === 'timer' ? Math.max(0, elapsed(s, now) - s.durationMs) : 0;
 }
 
 /** Nothing counted yet: the mode and the duration can change. */
@@ -69,13 +74,14 @@ export function isActive(s: TimerState): boolean {
   return s.running || s.elapsedMs > 0;
 }
 
-/** The time to show: counted up for the stopwatch, left for the timer. */
+/** The time to show: counted up for the stopwatch, left for the timer, then time over. */
 export function displayMs(s: TimerState, now: number): number {
-  return s.mode === 'stopwatch' ? elapsed(s, now) : remaining(s, now);
+  if (s.mode === 'stopwatch') return elapsed(s, now);
+  return isFinished(s, now) ? overtime(s, now) : remaining(s, now);
 }
 
 export function start(s: TimerState, now: number): TimerState {
-  if (s.running || isFinished(s, now)) return s;
+  if (s.running) return s;
   const next: TimerState = { ...s, running: true, startedAt: now, seenAt: now };
   delete next.autoPaused;
   return next;
@@ -111,7 +117,7 @@ export function pause(s: TimerState, now: number): TimerState {
   return {
     mode: s.mode,
     running: false,
-    elapsedMs: s.mode === 'timer' ? Math.min(counted, s.durationMs) : counted,
+    elapsedMs: counted,
     durationMs: s.durationMs,
   };
 }
@@ -184,7 +190,8 @@ export function describeMinutes(total: number): string {
 
 /** The shown time of a state, formatted. */
 export function formatState(s: TimerState, now: number): string {
-  return formatTime(displayMs(s, now), s.mode === 'timer' ? 'up' : 'down');
+  const left = s.mode === 'timer' && !isFinished(s, now);
+  return formatTime(displayMs(s, now), left ? 'up' : 'down');
 }
 
 /** A stored value (untrusted: older versions, other tabs, hand edits) as a state. */

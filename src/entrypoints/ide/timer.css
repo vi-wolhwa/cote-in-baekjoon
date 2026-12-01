@@ -58,17 +58,6 @@
 }
 .timer-badge.is-done {
   color: var(--timer-done);
-  animation: timer-pulse 1.6s ease-in-out infinite;
-}
-@keyframes timer-pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .timer-badge.is-done {
-    animation: none;
-  }
 }
 
 .timer-pop {

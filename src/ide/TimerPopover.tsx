@@ -13,7 +13,6 @@ import {
   isIdle,
   pause,
   reset,
-  restart,
   setDuration,
   setMode,
   splitDuration,
@@ -45,8 +44,8 @@ export function TimerPopover({ state, now, update }: Props) {
   useEffect(() => primary.current?.focus(), []);
 
   let main: { label: string; action: TimerAction; disabled?: boolean };
-  if (finished) main = { label: '다시 시작', action: restart };
-  else if (state.running) main = { label: '일시정지', action: pause };
+  if (state.running) main = { label: '일시정지', action: pause };
+  else if (!idle) main = { label: '재개', action: start };
   else main = { label: '시작', action: start, disabled: editing && !draftValid };
 
   const minutes = Math.round(state.durationMs / 60_000);
@@ -94,9 +93,7 @@ export function TimerPopover({ state, now, update }: Props) {
         {state.mode === 'timer' && !idle && !finished && (
           <p class="timer-note">{describeMinutes(minutes)} 타이머</p>
         )}
-        {finished && (
-          <p class="timer-note timer-done">시간 종료 · {describeMinutes(minutes)}이 지났어요.</p>
-        )}
+        {finished && <p class="timer-note timer-done">시간 종료 · 문제를 계속 풀 수 있어요.</p>}
       </div>
 
       <div class="timer-actions">
