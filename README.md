@@ -34,7 +34,7 @@
 ### 풀기
 
 <details>
-<summary><b>문제 페이지에서 바로 시작</b></summary>
+<summary>🚀 <b>문제 페이지에서 바로 시작</b></summary>
 <br>
 
 <img src="docs/store/screenshots/2-entry.png" alt="문제 페이지의 코딩테스트·모의시험 버튼과 툴바 팝업">
@@ -44,7 +44,7 @@
 </details>
 
 <details>
-<summary><b>시험과 같은 풀이 화면</b></summary>
+<summary>🖥️ <b>시험과 같은 풀이 화면</b></summary>
 <br>
 
 <img src="docs/store/screenshots/1-solve.png" alt="왼쪽에 문제, 오른쪽에 에디터와 실행 결과가 있는 풀이 화면">
@@ -54,7 +54,7 @@
 </details>
 
 <details>
-<summary><b>브라우저에서 예제 실행</b></summary>
+<summary>▶️ <b>브라우저에서 예제 실행</b></summary>
 <br>
 
 <img src="docs/readme/run.png" alt="예제별 입력값, 기댓값, 실행 결과를 보여 주는 실행 결과 탭">
@@ -64,7 +64,7 @@
 </details>
 
 <details>
-<summary><b>테스트 케이스 추가</b></summary>
+<summary>🧪 <b>테스트 케이스 추가</b></summary>
 <br>
 
 <img src="docs/readme/testcase.png" alt="예제 아래에 입력과 기댓값을 적는 테스트 케이스 추가 창">
@@ -74,7 +74,7 @@
 </details>
 
 <details>
-<summary><b>solution 함수로 풀기</b></summary>
+<summary>🧩 <b>solution 함수로 풀기</b></summary>
 <br>
 
 <img src="docs/store/screenshots/3-solution.png" alt="solution 함수와 입출력 예 표가 있는 풀이 화면">
@@ -84,7 +84,7 @@
 </details>
 
 <details>
-<summary><b>외국어 문제 번역</b></summary>
+<summary>🌐 <b>외국어 문제 번역</b></summary>
 <br>
 
 <img src="docs/readme/translate.png" alt="영어 문제를 한국어로 번역해 보여 주는 문제 영역">
@@ -94,7 +94,7 @@
 </details>
 
 <details>
-<summary><b>힌트와 알고리즘 분류</b></summary>
+<summary>💡 <b>힌트와 알고리즘 분류</b></summary>
 <br>
 
 <img src="docs/readme/hint.png" alt="펼친 힌트와 알고리즘 분류">
@@ -103,10 +103,12 @@
 
 </details>
 
+<br>
+
 ### 제출과 기록
 
 <details>
-<summary><b>백준으로 자동 제출</b></summary>
+<summary>📤 <b>백준으로 자동 제출</b></summary>
 <br>
 
 <img src="docs/readme/submit.png" alt="채점 결과 탭에 맞았습니다!!가 표시된 모습">
@@ -116,7 +118,7 @@
 </details>
 
 <details>
-<summary><b>제출 기록</b></summary>
+<summary>📊 <b>제출 기록</b></summary>
 <br>
 
 <img src="docs/store/screenshots/5-history.png" alt="내 제출 목록이 보이는 제출 기록 탭">
@@ -126,7 +128,7 @@
 </details>
 
 <details>
-<summary><b>모의 시험</b></summary>
+<summary>📝 <b>모의 시험</b></summary>
 <br>
 
 <img src="docs/store/screenshots/4-exam.png" alt="문제 목록과 남은 시간이 보이는 모의 시험 화면">
@@ -135,10 +137,12 @@
 
 </details>
 
+<br>
+
 ### 에디터
 
 <details>
-<summary><b>문법 강조</b></summary>
+<summary>🎨 <b>문법 강조</b></summary>
 <br>
 
 <img src="docs/readme/highlight.png" alt="C++ 코드의 문법 강조">
@@ -148,7 +152,7 @@
 </details>
 
 <details>
-<summary><b>키맵과 언어 선택</b></summary>
+<summary>⌨️ <b>키맵과 언어 선택</b></summary>
 <br>
 
 <img src="docs/readme/toolbar.png" alt="solution 함수 스위치, sublime·vim·emacs 키맵, 언어 선택">
@@ -158,7 +162,7 @@
 </details>
 
 <details>
-<summary><b>스톱워치와 타이머</b></summary>
+<summary>⏱️ <b>스톱워치와 타이머</b></summary>
 <br>
 
 <img src="docs/readme/timer.png" alt="스톱워치와 타이머를 고르는 시간 측정 창">
@@ -168,7 +172,7 @@
 </details>
 
 <details>
-<summary><b>다크·라이트 테마</b></summary>
+<summary>🌙 <b>다크·라이트 테마</b></summary>
 <br>
 
 <img src="docs/readme/light.png" alt="라이트 테마의 풀이 화면">
@@ -177,6 +181,8 @@
 
 </details>
 
+<br>
+
 ## 시작하기
 
 1. [Chrome 웹스토어](https://chromewebstore.google.com/detail/haamkmjcfncehfmnabiahbdghcemfjmn)에서 설치합니다.
@@ -184,6 +190,8 @@
 3. 코드를 쓰고 **코드 실행**으로 예제를 확인한 뒤 **제출하기**를 누릅니다.
 
 모의 시험은 문제 메뉴의 **모의시험** 버튼이나 툴바의 확장 아이콘에서 시작합니다. 제출과 채점에는 백준 로그인이 필요합니다.
+
+<br>
 
 ## 지원 언어
 
@@ -194,6 +202,8 @@
 | Java 8 / 11 | ✓ | ✓ |
 | JavaScript · TypeScript | ✓ | ✓ |
 | Kotlin · Rust · Go · Swift · C# · Ruby | | ✓ |
+
+<br>
 
 ## 자주 묻는 질문
 
@@ -228,6 +238,8 @@
 뒤쪽 제출 탭에 보안 확인이 나왔거나, 백준에 로그인되어 있지 않거나, 코드에 백준 방화벽이 막는 문자열이 있는 경우입니다. **직접 확인**을 누르면 그 탭이 앞으로 오고, 거기서 이어서 제출할 수 있습니다.
 
 </details>
+
+<br>
 
 ## 기여해 주신 분
 
