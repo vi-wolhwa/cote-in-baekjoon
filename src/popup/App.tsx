@@ -10,7 +10,7 @@ import { readExams, readJudges, saveDraft } from '@/exam/storage';
 import { HANDLE_KEY, isHandle } from '@/shared/handle';
 import type { OpenIdeMessage } from '@/shared/messages';
 import { describeBrowser, issueUrl } from '@/shared/report';
-import { isUpdateNotice, releaseUrl, UPDATE_NOTICE_KEY } from '@/shared/update-notice';
+import { isUpdateNotice, releasesUrl, UPDATE_NOTICE_KEY } from '@/shared/update-notice';
 import { ExamTab } from './ExamTab';
 import { HelpTab } from './HelpTab';
 import { HomeTab } from './HomeTab';
@@ -124,7 +124,7 @@ export function App() {
       {isUpdateNotice(notice) && (
         <div class="update-notice" role="status">
           <span>v{notice.to}로 업데이트되었습니다.</span>
-          <button type="button" class="link" onClick={() => void openTab(releaseUrl(notice.to))}>
+          <button type="button" class="link" onClick={() => void openTab(releasesUrl())}>
             변경 내용
           </button>
           <button type="button" class="close" aria-label="알림 닫기" onClick={closeNotice}>
