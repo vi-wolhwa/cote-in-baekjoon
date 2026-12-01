@@ -1,0 +1,23 @@
+# Issues opened by someone other than the repository owner get `source:user` (#273), so the
+# product owner can tell users' suggestions and reports from issues made during development.
+# Decided by the author, not by the issue form: the owner may use the forms too.
+name: 사용자 이슈 라벨
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    if: github.event.issue.user.login != github.repository_owner && github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    steps:
+      - name: source:user 라벨 달기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue edit "$NUMBER" --repo "$REPO" --add-label "source:user"
