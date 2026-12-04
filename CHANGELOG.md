@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/vi-wolhwa/cote-in-baekjoon/compare/v1.2.0...v1.2.1) (2026-12-04)
+
+
+### 버그 수정
+
+* **submit:** 백준허브가 업로드를 마칠 때까지 제출 탭을 닫지 않기 ([#288](https://github.com/vi-wolhwa/cote-in-baekjoon/issues/288)) ([7ad26d1](https://github.com/vi-wolhwa/cote-in-baekjoon/commit/7ad26d1c39e63ab621c03a5ce02ca2f707310f66))
+
 ## [1.2.0](https://github.com/vi-wolhwa/cote-in-baekjoon/compare/v1.1.1...v1.2.0) (2026-12-01)
 
 
