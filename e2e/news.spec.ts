@@ -68,10 +68,9 @@ test('the bell, its dot, and a release dot cleared by opening one of its feature
   ).not.toHaveClass(/is-unread/);
   // The list scrolls, and the footer opens every release.
   await expect(again.pop.locator('.news-list')).toHaveCSS('overflow-y', 'auto');
-  await expect(again.pop.getByRole('link', { name: /모든 릴리스 보기/ })).toHaveAttribute(
-    'href',
-    /\/releases$/,
-  );
+  await expect(
+    again.pop.getByRole('link', { name: '모든 릴리스 보기', exact: true }),
+  ).toHaveAttribute('href', /\/releases$/);
 });
 
 test('opening the timer closes the news, and the other way round', async ({
