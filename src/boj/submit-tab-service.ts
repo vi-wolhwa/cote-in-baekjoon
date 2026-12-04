@@ -6,7 +6,8 @@
  * - The submit page opens inactive next to the asking tab; the user stays where they are.
  * - The submit page says when auto-submit handed over to the user, and when the form was
  *   sent; the status page's reports move the record to judging and done.
- * - After the final result the tab closes by itself; nothing is refocused.
+ * - After the final result the tab closes by itself; nothing is refocused. When BaekjoonHub
+ *   uploads the accepted result from that page, the tab waits for it first (#287).
  * - '결과 다시 확인' (only on the user's click) opens the user's own status list in a
  *   background tab, which the status content script reads like any status page.
  */
@@ -17,6 +18,7 @@ import {
   SUBMIT_TAB_PREFIX,
   type RecheckMessage,
   type SubmitProgressMessage,
+  type SubmitTabReleaseMessage,
   type SubmitTab,
 } from '@/shared/submit-tab';
 import { watchKey } from '@/shared/submission';
@@ -27,6 +29,8 @@ type Sender = Browser.runtime.MessageSender;
 
 /** How long the final result stays on the tab before it closes. */
 export const CLOSE_DELAY_MS = 300;
+/** A tab held for BaekjoonHub closes after this long even if the page never says so. */
+export const HOLD_LIMIT_MS = 20_000;
 /** A recheck that found nothing gives up after this long and closes its tab. */
 export const RECHECK_GIVE_UP_MS = 60_000;
 
@@ -139,6 +143,7 @@ export async function noteJudgeReport(
   sender: Sender,
   now = Date.now(),
   delayMs = CLOSE_DELAY_MS,
+  hold = false,
 ): Promise<void> {
   const tab = await read(problemId);
   if (!tab || tab.tabId !== sender.tab?.id || tab.state === 'done' || tab.state === 'closed') {
@@ -149,8 +154,31 @@ export async function noteJudgeReport(
   delete next.reason;
   await write(next);
   if (!done) return;
+  if (hold) {
+    // BaekjoonHub uploads from this page (#287): the page says when; this is the backstop.
+    setTimeout(() => void closeDoneTab(problemId, tab.tabId), HOLD_LIMIT_MS);
+    return;
+  }
   await new Promise((resolve) => setTimeout(resolve, delayMs));
   await browser.tabs.remove(tab.tabId).catch(() => undefined);
+}
+
+/** The status page says BaekjoonHub is done with the result: close its held tab (#287). */
+export async function handleSubmitTabRelease(
+  message: SubmitTabReleaseMessage,
+  sender: Sender,
+): Promise<{ ok: boolean }> {
+  const tabId = sender.tab?.id;
+  if (tabId === undefined) return { ok: false };
+  return { ok: await closeDoneTab(message.problemId, tabId) };
+}
+
+/** Closes the problem's submission tab if it is still `tabId` and its result is in. */
+export async function closeDoneTab(problemId: number, tabId: number): Promise<boolean> {
+  const tab = await read(problemId);
+  if (!tab || tab.tabId !== tabId || tab.state !== 'done') return false;
+  await browser.tabs.remove(tabId).catch(() => undefined);
+  return true;
 }
 
 /** A tab closed: if it was a submission tab still waiting, its result was not received. */

@@ -3,8 +3,10 @@ import { fakeBrowser } from 'wxt/testing/fake-browser';
 import { loginForSubmit } from '@/boj/sender';
 import { handleSubmitRequest, handleWatchQuery } from '@/boj/submission-service';
 import {
+  HOLD_LIMIT_MS,
   giveUpRecheck,
   handleRecheck,
+  handleSubmitTabRelease,
   handleSubmitProgress,
   handleSubmitTabRemoved,
   noteJudgeReport,
@@ -84,6 +86,33 @@ describe('the submission tab', () => {
     // Closing it now changes nothing.
     await handleSubmitTabRemoved(TAB, NOW + 9500);
     expect(await record()).toMatchObject({ state: 'done' });
+  });
+
+  it('stays open for BaekjoonHub until the status page releases it (#287)', async () => {
+    await handleSubmitRequest(submitMessage, ideSender, NOW);
+    const status = pageSender(TAB, '/status');
+    await noteJudgeReport(1000, 'done', status, NOW + 9000, 0, true);
+    expect(await record()).toMatchObject({ state: 'done' });
+    expect(remove).not.toHaveBeenCalled();
+    // Another tab cannot close it.
+    const other = { type: 'cib:submit-tab-release', problemId: 1000 } as const;
+    expect(await handleSubmitTabRelease(other, pageSender(99, '/status'))).toEqual({ ok: false });
+    expect(remove).not.toHaveBeenCalled();
+    expect(await handleSubmitTabRelease(other, status)).toEqual({ ok: true });
+    expect(remove).toHaveBeenCalledWith(TAB);
+  });
+
+  it('closes a held tab by itself when the release never comes (#287)', async () => {
+    vi.useFakeTimers();
+    try {
+      await handleSubmitRequest(submitMessage, ideSender, NOW);
+      await noteJudgeReport(1000, 'done', pageSender(TAB, '/status'), NOW + 9000, 0, true);
+      expect(remove).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(HOLD_LIMIT_MS);
+      expect(remove).toHaveBeenCalledWith(TAB);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('records why auto-submit handed over to the user', async () => {

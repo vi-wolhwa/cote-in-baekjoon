@@ -91,6 +91,8 @@ export interface WatchQueryResponse {
 export interface JudgeReportMessage {
   type: 'cib:judge-report';
   row: StatusRow;
+  /** BaekjoonHub is about to upload this result: keep the submission tab open (#287). */
+  holdTab?: boolean;
 }
 
 /**
@@ -185,7 +187,12 @@ export function isWatchQueryResponse(v: unknown): v is WatchQueryResponse {
 }
 
 export function isJudgeReportMessage(v: unknown): v is JudgeReportMessage {
-  return isObject(v) && v.type === 'cib:judge-report' && isStatusRow(v.row);
+  return (
+    isObject(v) &&
+    v.type === 'cib:judge-report' &&
+    isStatusRow(v.row) &&
+    (v.holdTab === undefined || typeof v.holdTab === 'boolean')
+  );
 }
 
 export function isStatusRow(v: unknown): v is StatusRow {

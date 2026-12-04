@@ -230,3 +230,24 @@ export function isSubmitProgressMessage(v: unknown): v is SubmitProgressMessage 
     (m.reason === undefined || REASONS.includes(m.reason as NeedsUserReason))
   );
 }
+
+/**
+ * Status page content script → background (#287): BaekjoonHub finished uploading the
+ * accepted result (or gave up), so the held submission tab can close.
+ */
+export interface SubmitTabReleaseMessage {
+  type: 'cib:submit-tab-release';
+  problemId: number;
+}
+
+export function isSubmitTabReleaseMessage(v: unknown): v is SubmitTabReleaseMessage {
+  if (typeof v !== 'object' || v === null) return false;
+  const m = v as Record<string, unknown>;
+  return (
+    m.type === 'cib:submit-tab-release' &&
+    typeof m.problemId === 'number' &&
+    Number.isInteger(m.problemId) &&
+    m.problemId >= 1 &&
+    m.problemId <= 9_999_999
+  );
+}
