@@ -26,7 +26,12 @@ import {
   type WatchQueryResponse,
 } from '@/shared/submission';
 import { bojPath, isExtensionPage, submitUrl } from './sender';
-import { isOwnSubmitTab, noteJudgeReport, openSubmitTab } from './submit-tab-service';
+import {
+  CLOSE_DELAY_MS,
+  isOwnSubmitTab,
+  noteJudgeReport,
+  openSubmitTab,
+} from './submit-tab-service';
 
 export { bojPath, isExtensionPage, submitUrl };
 
@@ -200,7 +205,7 @@ export async function handleJudgeReport(
     ...(row.timeMs !== undefined ? { timeMs: row.timeMs } : {}),
   };
   await browser.storage.local.set({ [key]: result });
-  await noteJudgeReport(row.problemId, status, sender, now);
+  await noteJudgeReport(row.problemId, status, sender, now, CLOSE_DELAY_MS, message.holdTab);
   return { ok: true };
 }
 

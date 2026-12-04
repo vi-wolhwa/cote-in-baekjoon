@@ -9,9 +9,14 @@ import {
 import {
   handleRecheck,
   handleSubmitProgress,
+  handleSubmitTabRelease,
   handleSubmitTabRemoved,
 } from '@/boj/submit-tab-service';
-import { isRecheckMessage, isSubmitProgressMessage } from '@/shared/submit-tab';
+import {
+  isRecheckMessage,
+  isSubmitProgressMessage,
+  isSubmitTabReleaseMessage,
+} from '@/shared/submit-tab';
 import {
   handleCaptureCancel,
   handleCaptureQuery,
@@ -108,6 +113,7 @@ function route(message: unknown, sender: Browser.runtime.MessageSender): Promise
   if (isOpenExamSetupMessage(message)) return handleOpenExamSetup(message, sender);
   if (isSubmitProgressMessage(message)) return handleSubmitProgress(message, sender);
   if (isRecheckMessage(message)) return handleRecheck(message, sender);
+  if (isSubmitTabReleaseMessage(message)) return handleSubmitTabRelease(message, sender);
   if (isCaptureRequestMessage(message)) return handleCaptureRequest(message, sender);
   if (isCaptureCancelMessage(message)) return handleCaptureCancel(message, sender);
   if (isCaptureQueryMessage(message)) return handleCaptureQuery(sender);

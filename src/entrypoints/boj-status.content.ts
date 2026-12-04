@@ -18,6 +18,8 @@ import { fetchSolutionStatus } from '@/boj/status-ajax';
 import { showJudgingNotice } from '@/boj/submit-banner';
 import { StatusPoller } from '@/boj/status-poller';
 import { answerCapture } from '@/boj/capture-answer';
+import { hubWillUpload, waitForHubUpload } from '@/boj/hub-upload';
+import type { SubmitTabReleaseMessage } from '@/shared/submit-tab';
 import {
   isWatchQueryResponse,
   type JudgeReportMessage,
@@ -64,8 +66,17 @@ export default defineContentScript({
       readRows: () => latestRowsForWatches(parseStatusRows(document), watches, username),
       fetchStatus: fetchSolutionStatus,
       report: (row) => {
-        const message: JudgeReportMessage = { type: 'cib:judge-report', row };
-        browser.runtime.sendMessage(message).catch(() => poller.forget(row.problemId));
+        // BaekjoonHub uploads an accepted result from this page: keep our tab open (#287).
+        const holdTab = response.inSubmitTab === true && hubWillUpload(document, row);
+        const message: JudgeReportMessage = {
+          type: 'cib:judge-report',
+          row,
+          ...(holdTab ? { holdTab } : {}),
+        };
+        browser.runtime
+          .sendMessage(message)
+          .then(() => (holdTab ? releaseAfterHub(row.problemId) : undefined))
+          .catch(() => poller.forget(row.problemId));
       },
       showInPage: updateRowText,
       onDone: () => notice?.finish(),
@@ -102,6 +113,14 @@ export default defineContentScript({
     });
   },
 });
+
+/** Waits for BaekjoonHub's upload to end, then lets the background close our tab. */
+async function releaseAfterHub(problemId: number) {
+  log('백준허브 업로드가 끝날 때까지 탭을 닫지 않습니다.');
+  await waitForHubUpload(document);
+  const message: SubmitTabReleaseMessage = { type: 'cib:submit-tab-release', problemId };
+  await browser.runtime.sendMessage(message).catch(() => undefined);
+}
 
 function log(message: string) {
   console.info(`[코딩테스트 in 백준] ${message}`);
