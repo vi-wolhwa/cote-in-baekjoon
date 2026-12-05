@@ -248,7 +248,7 @@
 <table>
   <tr>
     <td align="center" valign="top" width="200"><a href="https://github.com/hyon3034"><img src="https://github.com/hyon3034.png?size=120" width="56" alt=""><br><sub><b>hyon3034</b></sub></a><br><sub><code>v1.1.0</code>&nbsp;<a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/236">C++&nbsp;하이라이팅&nbsp;제안</a></sub></td>
-    <td align="center" valign="top" width="200"><a href="https://github.com/HyoYoonNam"><img src="https://github.com/HyoYoonNam.png?size=120" width="56" alt=""><br><sub><b>HyoYoonNam</b></sub></a><br><sub><code>v1.1.1</code>&nbsp;<a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/252">표&nbsp;색칠&nbsp;누락&nbsp;신고</a></sub><br><sub><code>v1.2.0</code>&nbsp;<a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/263">풀이&nbsp;시간&nbsp;기록&nbsp;제안</a></sub></td>
+    <td align="center" valign="top" width="200"><a href="https://github.com/HyoYoonNam"><img src="https://github.com/HyoYoonNam.png?size=120" width="56" alt=""><br><sub><b>HyoYoonNam</b></sub></a><br><sub><code>v1.1.1</code>&nbsp;<a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/252">표&nbsp;색칠&nbsp;누락&nbsp;신고</a></sub><br><sub><code>v1.2.0</code>&nbsp;<a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/263">풀이&nbsp;시간&nbsp;기록&nbsp;제안</a></sub><br><sub><code>v1.2.1</code>&nbsp;<a href="https://github.com/vi-wolhwa/cote-in-baekjoon/issues/287">백준허브&nbsp;업로드&nbsp;누락&nbsp;신고</a></sub></td>
   </tr>
 </table>
 
